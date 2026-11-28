@@ -75,7 +75,8 @@
             }
           }
         },
-        "iconColorToken": "theme.colors.icon"
+        "iconColorToken": "theme.colors.icon",
+        "iconShadowEnabled": false
       },
       "disabledOpacity": 0.36,
       "pressedScale": 0.94,
@@ -129,7 +130,8 @@
               }
             }
           },
-          "iconColorToken": "theme.colors.icon"
+          "iconColorToken": "theme.colors.icon",
+          "iconShadowEnabled": false
         },
         "disabledOpacity": 0.36,
         "pressedScale": 0.94,
@@ -184,7 +186,8 @@
               "variantReference": "component_project_foqn_s2_label::variant::default",
               "overrides": {}
             },
-            "iconColorToken": "theme.colors.icon"
+            "iconColorToken": "theme.colors.icon",
+            "iconShadowEnabled": false
           },
           "disabledOpacity": 0.36,
           "pressedScale": 0.94,
@@ -274,7 +277,8 @@
                 }
               }
             },
-            "iconColorToken": "theme.colors.onAction"
+            "iconColorToken": "theme.colors.onAction",
+            "iconShadowEnabled": false
           },
           "disabledOpacity": 0.36,
           "pressedScale": 0.94,
@@ -363,7 +367,8 @@
                 }
               }
             },
-            "iconColorToken": "theme.colors.onAction"
+            "iconColorToken": "theme.colors.onAction",
+            "iconShadowEnabled": false
           },
           "disabledOpacity": 0.36,
           "pressedScale": 0.94,
@@ -457,7 +462,8 @@
                 }
               }
             },
-            "iconColorToken": "theme.colors.onAction"
+            "iconColorToken": "theme.colors.onAction",
+            "iconShadowEnabled": false
           },
           "disabledOpacity": 0.36,
           "pressedScale": 0.94,
@@ -545,7 +551,8 @@
                 }
               }
             },
-            "iconColorToken": "theme.colors.onAction"
+            "iconColorToken": "theme.colors.onAction",
+            "iconShadowEnabled": false
           },
           "disabledOpacity": 0.36,
           "pressedScale": 0.94,
@@ -1326,6 +1333,30 @@
       "themeTokenFamily": "colors"
     },
     {
+      "id": "component.button.appearance.iconShadowEnabled",
+      "label": "Icon shadow",
+      "valueKind": "Boolean",
+      "jsonPath": [
+        "button",
+        "appearance",
+        "iconShadowEnabled"
+      ],
+      "defaultValue": "false",
+      "isEditable": true,
+      "options": [],
+      "pairLabels": null,
+      "number": null,
+      "componentInputBindings": null,
+      "structuredCollection": null,
+      "componentVariantType": "",
+      "runtimeInputComponentVariantFieldId": "",
+      "unit": "",
+      "helpText": "",
+      "valuePattern": "",
+      "valuePatternMessage": "",
+      "embeddedSlot": null
+    },
+    {
       "id": "component.button.appearance.label.editor",
       "label": "Label",
       "valueKind": "ComponentVariantSlot",
@@ -1863,6 +1894,11 @@
               {
                 "id": "component.button.appearance.iconColorToken",
                 "order": 30,
+                "visible": true
+              },
+              {
+                "id": "component.button.appearance.iconShadowEnabled",
+                "order": 40,
                 "visible": true
               }
             ]

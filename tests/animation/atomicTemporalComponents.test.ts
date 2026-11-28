@@ -419,6 +419,30 @@ test("Button positions the Label on four sides with matching content measurement
   }
 });
 
+test("Button and Label Variant shadows affect their own glyphs independently", () => {
+  const source = withValues(withInputDefaults(committedComponentFixture("button")), {
+    sampleText: "425", iconToken: "heart", showBadge: false,
+  });
+  const config = JSON.parse(source.configJson);
+  config.button.contentMode = "iconText";
+  assert.equal(config.button.appearance.iconShadowEnabled, false);
+  for (const icon of [false, true]) {
+    for (const text of [false, true]) {
+      config.button.appearance.iconShadowEnabled = icon;
+      config.button.appearance.labelSlot.overrides.label.textShadowEnabled = text;
+      const payload = { ...source, configJson: JSON.stringify(config) };
+      const button = resolveButtonComponent(payload);
+      const tree = buttonComponentToRenderableAt(payload, button, { x: 0, y: 0, width: 100, height: 100 });
+      const wrapper = tree.children!.find(node => node.style?.alphaShadow);
+      assert.equal(Boolean(wrapper), icon);
+      if (wrapper) assert.equal(wrapper.children?.[0]?.type, "icon");
+      const label = tree.children!.find(node => node.id === button.appearance.label!.id)!;
+      const glyph = label.children!.flatMap(node => node.children ?? []).find(node => node.text === "425")!;
+      assert.equal(Boolean(glyph.style?.textShadow), text);
+    }
+  }
+});
+
 test("Button rejects missing and unknown Label positions", () => {
   const source = withInputDefaults(committedComponentFixture("button"));
   for (const position of [undefined, "diagonal"]) {

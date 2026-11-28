@@ -8,6 +8,7 @@ import {
   numberToken,
   renderScale,
   selectedColor,
+  shadow,
 } from "./componentRenderableCommon.js";
 import { labelComponentToRenderableAt, measureLabelComponent } from "./labelComponentRenderable.js";
 import { surfaceComponentToRenderableAt } from "./surfaceComponentRenderable.js";
@@ -67,12 +68,17 @@ export function buttonComponentToRenderableAt(
   const children: RenderableNode[] = [surfaceComponentToRenderableAt(payload, button.appearance.surface, box)];
 
   if (iconSize > 0 && button.iconToken !== null) {
-    children.push({
+    const glyph: RenderableNode = {
       id: `${button.id}.glyph`, type: "icon", frame: 0,
       box: { x: contentX + content.iconX, y: contentY + content.iconY, width: iconSize, height: iconSize },
       text: button.iconToken,
       style: { ...iconTokenStyle(payload, button.iconToken, selectedColor(payload, button.appearance.iconColorToken, 1)) },
-    });
+    };
+    // Filter the painted glyph outside its SVG mask.
+    children.push(button.appearance.iconShadowEnabled ? {
+      id: `${button.id}.glyphShadow`, type: "group", frame: 0, box: glyph.box,
+      style: { alphaShadow: shadow(payload), overflow: "visible" }, children: [glyph],
+    } : glyph);
   }
   if (button.appearance.label && labelSize) {
     const labelBox: RenderableBox = {

@@ -9,6 +9,7 @@ export type ButtonLabelPosition = "top" | "bottom" | "left" | "right";
 
 export interface ButtonAppearanceContract {
   iconColorToken: string;
+  iconShadowEnabled: boolean;
   label?: LabelDesignContract;
   surface: SurfaceDesignContract;
 }

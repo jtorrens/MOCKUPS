@@ -60,7 +60,22 @@ function renderNode(node: RenderableNode, context: SvgRenderContext): string {
   const children = (node.children ?? []).map((child) => renderNode(child, context)).join("\n");
   const clippedChildren = clipChildrenMarkup(node, svgId, children);
   const paint = `${content}${clippedChildren ? `\n${clippedChildren}` : ""}`;
-  return `<g ${attributes}>${opacityMaskMarkup(node, svgId, paint)}</g>`;
+  const masked = opacityMaskMarkup(node, svgId, paint);
+  return `<g ${attributes}>${shadowMarkup(node, svgId, masked)}</g>`;
+}
+
+function shadowMarkup(node: RenderableNode, svgId: string, paint: string) {
+  // RenderableNodeSchema has validated the resolved shadow at the export boundary.
+  const value = (node.style?.alphaShadow ?? node.style?.textShadow) as
+    { offsetX: number; offsetY: number; blur: number; color: string } | undefined;
+  if (!value || !node.box) return paint;
+  const { x, y, width, height } = node.box;
+  const padding = 2 * value.blur + Math.max(Math.abs(value.offsetX), Math.abs(value.offsetY));
+  const id = `shadow-${safeId(svgId)}`;
+  const region = attributes({ id, filterUnits: "userSpaceOnUse", x: x - padding, y: y - padding,
+    width: width + 2 * padding, height: height + 2 * padding, "color-interpolation-filters": "sRGB" });
+  const effect = attributes({ dx: value.offsetX, dy: value.offsetY, stdDeviation: value.blur / 2, "flood-color": value.color });
+  return `<defs><filter ${region}><feDropShadow ${effect}/></filter></defs><g filter="url(#${id})">${paint}</g>`;
 }
 
 function opacityMaskMarkup(node: RenderableNode, svgId: string, paint: string) {
@@ -273,7 +288,7 @@ function iconMarkup(node: RenderableNode, target: "web" | "affinity", svgId: str
   if (!uri) return "";
   if (target === "affinity") return inlineSvgIconMarkup(box, uri, color(node.style?.color) ?? "currentColor");
   const maskId = `mask-${safeId(svgId)}`;
-  return `<defs><mask id="${maskId}"><image ${attributes({ x: box.x, y: box.y, width: box.width, height: box.height, href: uri, preserveAspectRatio: "xMidYMid meet" })}/></mask></defs><rect ${attributes({ x: box.x, y: box.y, width: box.width, height: box.height, fill: color(node.style?.color) ?? "currentColor", mask: `url(#${maskId})` })}/>`;
+  return `<defs><mask id="${maskId}" style="mask-type:alpha"><image ${attributes({ x: box.x, y: box.y, width: box.width, height: box.height, href: uri, preserveAspectRatio: "xMidYMid meet" })}/></mask></defs><rect ${attributes({ x: box.x, y: box.y, width: box.width, height: box.height, fill: color(node.style?.color) ?? "currentColor", mask: `url(#${maskId})` })}/>`;
 }
 
 function nextSvgId(renderableId: string, context: SvgRenderContext) {

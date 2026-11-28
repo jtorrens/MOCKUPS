@@ -105,6 +105,7 @@ function resolveButtonAppearance(
   const surfaceSlot = requiredRecord(appearance, "surfaceSlot", "component.button.appearance.surfaceSlot");
   const labelSlot = requiredRecord(appearance, "labelSlot", "component.button.appearance.labelSlot");
   return {
+    iconShadowEnabled: requiredBoolean(appearance, "iconShadowEnabled", "component.button.appearance"),
     iconColorToken: requiredString(preview, "iconColorToken", "component.button.input.iconColorToken"),
     label: contentMode === "icon" || !text.trim() ? undefined : resolveLabelComponentFromRecords(
       embeddedComponentConfig(bases, labelSlot, "label", "component.button.appearance.labelSlot"),

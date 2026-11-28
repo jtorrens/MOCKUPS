@@ -68,10 +68,10 @@ function boxStyle(
   };
 }
 
-function shadowValue(value: unknown): string | undefined {
+function shadowValue(value: unknown, blurFactor = 1): string | undefined {
   if (value === undefined) return undefined;
   const shadow = resolvedStyleObject(value, "Renderable shadow");
-  return `${resolvedStyleNumber(shadow, "offsetX", "Renderable shadow.offsetX")}px ${resolvedStyleNumber(shadow, "offsetY", "Renderable shadow.offsetY")}px ${resolvedStyleNumber(shadow, "blur", "Renderable shadow.blur")}px ${resolvedStyleString(shadow, "color", "Renderable shadow.color")}`;
+  return `${resolvedStyleNumber(shadow, "offsetX", "Renderable shadow.offsetX")}px ${resolvedStyleNumber(shadow, "offsetY", "Renderable shadow.offsetY")}px ${resolvedStyleNumber(shadow, "blur", "Renderable shadow.blur") * blurFactor}px ${resolvedStyleString(shadow, "color", "Renderable shadow.color")}`;
 }
 
 function intensityColor(value: unknown): string | undefined {
@@ -215,7 +215,8 @@ function nodeStyle(
   const alignItems = optionalStringValue(style.alignItems);
   const justifyContent = optionalStringValue(style.justifyContent);
   const flexDirection = optionalStringValue(style.flexDirection);
-  const filter = optionalStringValue(style.filter);
+  const alphaShadow = shadowValue(style.alphaShadow, 0.5);
+  const filter = [optionalStringValue(style.filter), alphaShadow && `drop-shadow(${alphaShadow})`].filter(Boolean).join(" ") || undefined;
   const width = optionalStringValue(style.width) ?? optionalNumberValue(style.width) ?? node.box?.width;
   const height = optionalStringValue(style.height) ?? optionalNumberValue(style.height) ?? node.box?.height;
 

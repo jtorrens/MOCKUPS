@@ -218,7 +218,10 @@ geometry for intrinsic measurement and painting: vertical positions stack icon
 and Label; horizontal positions place them side by side. The content gap applies
 only when both are present. The complete content is centered inside fixed boxes;
 content-sized boxes include the measured content and token padding. Icon Row
-orientation remains independent. Reel uses Button Overrides with `iconText` and
+orientation remains independent. Button Appearance owns the Variant boolean
+`iconShadowEnabled`. The icon silhouette and Label text each use the Theme shadow
+when their respective Variant switch is enabled. Both switches default to off;
+their Surface has its own shadow. Reel uses Button Overrides with `iconText` and
 `bottom`, and its items own the editable label text.
 
 Surface owns a Palette color identity (`surface.tintPaletteColor`) and signed

@@ -249,7 +249,6 @@ export function labelComponentToRenderableAt(
         style: {
           overflow: "visible",
           whiteSpace: "nowrap",
-          textShadow,
           colorModes: Object.fromEntries(
             variants(payload).map((mode) => [
               mode,
@@ -273,7 +272,8 @@ export function labelComponentToRenderableAt(
               lineHeight: size.lineHeight,
               textAlign: label.textAlign,
               display: "block",
-              overflow: "hidden",
+              textShadow,
+              overflow: textShadow ? "visible" : "hidden",
               fontStyle: textTypography.fontStyle,
               fontWeight: textTypography.fontWeight,
               whiteSpace: "pre",
@@ -291,7 +291,8 @@ export function labelComponentToRenderableAt(
                     lineHeight: size.subtextLineHeight,
                     textAlign: label.textAlign,
                     display: "block",
-                    overflow: "hidden",
+                    textShadow,
+                    overflow: textShadow ? "visible" : "hidden",
                     fontStyle: subtextTypography.fontStyle,
                     fontWeight: subtextTypography.fontWeight,
                     whiteSpace: "pre",

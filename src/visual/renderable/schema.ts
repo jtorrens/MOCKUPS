@@ -41,6 +41,7 @@ const RenderableSurfaceReliefSchema = z.object({
 const RenderableStyleSchema = z.object({
   compositeMaskImage: z.string().startsWith("data:image/svg+xml;").optional(),
   shadow: RenderableShadowSchema.optional(),
+  alphaShadow: RenderableShadowSchema.optional(),
   textShadow: RenderableShadowSchema.optional(),
   surfaceRelief: RenderableSurfaceReliefSchema.optional(),
   opacityMask: z.object({

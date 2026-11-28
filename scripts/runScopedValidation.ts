@@ -670,6 +670,8 @@ export function planScopedValidation(
     }
     if (file.startsWith("src/desktop-preview/buttonComponent")
       || file === "src/Mockups.Application/ButtonComponentConfigContract.cs"
+      || file.endsWith("/labelComponentRenderable.ts") || file.endsWith("/RenderableSvgAdapter.ts")
+      || file.endsWith("/DesktopRenderableHtmlAdapter.tsx")
       || file === "scaffolding/components/button.json") {
       previewTests.add("tests/animation/atomicTemporalComponents.test.ts");
       previewTests.add("tests/animation/socialPostModule.test.ts");
