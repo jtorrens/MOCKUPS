@@ -9,6 +9,7 @@ import {
   numberToken,
   previewPayloadInBox,
   previewScreenBox,
+  rootPreviewScreenBox,
   selectedColor,
 } from "./componentRenderableCommon.js";
 import { parseObject } from "./componentResolverCommon.js";
@@ -131,7 +132,7 @@ export function socialPostModuleToRenderable(
         1,
       )
     : undefined;
-  const mediaChromeHeight = Math.max(0, (mediaChrome?.section.box?.height ?? 0) - scale);
+  const mediaChromeHeight = Math.max(0, (mediaChrome?.box?.height ?? 0) - scale);
   const provisionalGallery = galleryInFlow
     ? gallerySectionNode(
         payload,
@@ -162,10 +163,10 @@ export function socialPostModuleToRenderable(
           : Math.min(contract.mediaHeight, availableMediaContentHeight),
       )
     : undefined;
-  const galleryTop = contract.mediaHeightMode !== "screen" && media?.section.box ? media.section.box.y + media.section.box.height : bodyTop;
+  const galleryTop = contract.mediaHeightMode !== "screen" && media?.box ? media.box.y + media.box.height : bodyTop;
   const finalGalleryHeight = contract.galleryMode === "carousel"
     ? galleryRequiredHeight
-    : Math.max(1, sectionCapacity - (contract.mediaHeightMode === "screen" ? 0 : media?.section.box?.height ?? 0));
+    : Math.max(1, sectionCapacity - (contract.mediaHeightMode === "screen" ? 0 : media?.box?.height ?? 0));
   const gallery = contract.showGallery
     ? placeModuleSection(payload, contract.galleryLayout, sectionBounds, gallerySectionNode(
         previewPayloadInBox(payload, sectionContentBox(payload, contract.galleryLayout, sectionBounds)),
@@ -196,14 +197,16 @@ export function socialPostModuleToRenderable(
     ? wallpaperRenderable(payload, screen) ?? background(payload)
     : background(payload);
   const children: RenderableNode[] = [backgroundNode];
-  if (media && contract.showMediaLabel) {
-    const label = componentNode(payload, componentBaseConfigs, "label", contract.mediaLabelSlot,
-      literalLabelPreview(contract.mediaLabelText));
-    const layers = extractRootOverlays(media.section);
-    children.push(layers.node, ...layers.overlays.map(layer => withZIndex(layer, 0)),
-      placeRenderableNode(label, media.anchor, scalePlacement(contract.mediaLabelPlacement, scale)));
+  if (media && contract.showLabel) {
+    const layers = extractRootOverlays(media);
+    children.push(layers.node, ...layers.overlays.map(layer => withZIndex(layer, 0)));
   } else if (media) {
-    children.push(media.section);
+    children.push(media);
+  }
+  if (contract.showLabel) {
+    const label = componentNode(payload, componentBaseConfigs, "label", contract.labelSlot,
+      literalLabelPreview(contract.labelText, contract.labelSubtext));
+    children.push(placeRenderableNode(label, rootPreviewScreenBox(payload), scalePlacement(contract.labelPlacement, scale)));
   }
   const emitter = contract.showReactionEmitter
     ? placeRenderableNode(
@@ -448,7 +451,7 @@ function mediaSectionNode(
   contract: SocialPostModuleContract,
   y: number,
   mediaHeightDesign: number,
-) {
+): RenderableNode {
   const screen = previewScreenBox(payload);
   const scale = renderScale(payload);
   const [horizontalPadding, verticalPadding] = contract.mediaHeightMode === "screen" ? [0, 0] : spacingPair(payload, contract.mediaPadding);
@@ -461,7 +464,6 @@ function mediaSectionNode(
   };
   const pages = [{ index: 0, sourceUri: contract.mediaSource }];
   const activeIndex = 0;
-  let anchor = mediaBox;
   const mediaPages = pages.map(({ index, sourceUri }) => {
     const isActive = index === activeIndex;
     const isVideo = projectMediaType(sourceUri) === "video";
@@ -496,7 +498,6 @@ function mediaSectionNode(
       undefined,
       pageBox,
     );
-    if (isActive && media.box) anchor = media.box;
     return {
       id: `module.core.socialPost.media.page.${index}`,
       type: "group" as const,
@@ -556,7 +557,7 @@ function mediaSectionNode(
       style: { background: selectedColor(payload, "theme.colors.divider") },
     });
   }
-  const section: RenderableNode = {
+  return {
     id: "module.core.socialPost.media",
     type: "group",
     frame: 0,
@@ -569,7 +570,6 @@ function mediaSectionNode(
     style: { overflow: "visible" },
     children,
   };
-  return { section, anchor };
 }
 
 function componentNode(

@@ -681,14 +681,15 @@ The shared Variant switch and the Screen switch must both be enabled to display
 particles. Changing either switch preserves all item keyframes. The projected catalog and event timing both use the effective emitter
 slot, including its local Overrides.
 
-### Social Post media label
+### Social Post screen label
 
-The Social Post Variant declares one fixed Label slot with its exact Variant,
-local Overrides and placement relative to the active Media box. Screen Runtime
-owns `showMediaLabel` and literal `mediaLabelText`. The label overlays Media,
-including its full-screen viewport, before reactions and interface layers.
-Hiding the Media pixels preserves the label anchor. The overlay contributes no
-flow height. Its text supports Hold and Linear keyframes.
+The independent Label card owns the fixed Label slot, exact Variant, local
+Overrides and placement relative to the entire device screen. The Screen Payload
+Label category owns visibility, text and subtext. Existing tracks retain the
+stable field ids `showMediaLabel` and `mediaLabelText`. The second line uses
+`labelSubtext`. Both strings support independent Hold and Linear interpolation.
+The label occupies no flow height and paints above Media and below reactions
+and interface layers, including when the Media section is absent.
 
 ### Social Post action and row Runtime labels
 

@@ -551,6 +551,7 @@ export function planScopedValidation(
     }
     if (file.startsWith("src/desktop-preview/socialPostModule")
       || file.startsWith("src/desktop-preview/contentRowComponent")
+      || file.startsWith("src/desktop-preview/labelComponent")
       || file === "src/Mockups.Application/RuntimePreviewDocumentContract.cs"
       || file === "src/Mockups.Domain/ComponentVariantSlotDocumentContract.cs"
       || file === "scaffolding/modules/module_core_socialPost.json"

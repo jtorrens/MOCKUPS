@@ -58,10 +58,11 @@ export interface SocialPostModuleContract {
   rows: ModuleRow<ContentRowDesignContract>[];
   showMedia: boolean;
   mediaSlot: SocialPostComponentSlot;
-  mediaLabelSlot: SocialPostComponentSlot;
-  mediaLabelPlacement: AlignmentPlacementContract;
-  showMediaLabel: boolean;
-  mediaLabelText: string;
+  labelSlot: SocialPostComponentSlot;
+  labelPlacement: AlignmentPlacementContract;
+  showLabel: boolean;
+  labelText: string;
+  labelSubtext: string;
   mediaPadding: string;
   mediaInputs: Record<string, unknown>;
   mediaSource: string;

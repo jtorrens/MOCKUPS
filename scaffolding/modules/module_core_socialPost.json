@@ -1999,8 +1999,8 @@
         "defaultValue": "false",
         "source": "runtime",
         "uiOrigin": "self",
-        "uiGroupId": "mediaLabel",
-        "uiGroupLabel": "Media label",
+        "uiGroupId": "label",
+        "uiGroupLabel": "Label",
         "uiOrder": 10,
         "animatable": true,
         "animationInterpolations": [
@@ -2016,9 +2016,27 @@
         "defaultValue": "",
         "source": "runtime",
         "uiOrigin": "self",
-        "uiGroupId": "mediaLabel",
-        "uiGroupLabel": "Media label",
+        "uiGroupId": "label",
+        "uiGroupLabel": "Label",
         "uiOrder": 20,
+        "animatable": true,
+        "animationInterpolations": [
+          "hold",
+          "linear"
+        ]
+      },
+      {
+        "id": "labelSubtext",
+        "jsonKey": "labelSubtext",
+        "label": "Subtext",
+        "kind": "text",
+        "valueKind": "StringSingleLine",
+        "defaultValue": "",
+        "source": "runtime",
+        "uiOrigin": "self",
+        "uiGroupId": "label",
+        "uiGroupLabel": "Label",
+        "uiOrder": 30,
         "animatable": true,
         "animationInterpolations": [
           "hold",
@@ -3476,7 +3494,8 @@
     "showMediaLabel": false,
     "mediaLabelText": "",
     "emitterStartFrame": 0,
-    "emitterFrequencyFrames": 30
+    "emitterFrequencyFrames": 30,
+    "labelSubtext": ""
   },
   "metadata": {
     "note": "Social Post defines its two-row header and one padded Media section."
@@ -8772,11 +8791,22 @@
               }
             ],
             "presentation": "separatedSections"
-          },
+          }
+        ]
+      },
+      {
+        "id": "label",
+        "label": "Label",
+        "subtitle": "Screen overlay",
+        "icon": "label",
+        "order": 35,
+        "visible": true,
+        "defaultOpen": false,
+        "groups": [
           {
-            "id": "mediaLabel",
-            "label": "Media label",
-            "order": 20,
+            "id": "label",
+            "label": "Label",
+            "order": 10,
             "visible": true,
             "fields": [
               {

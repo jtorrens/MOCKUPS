@@ -29008,6 +29008,7 @@ static void SocialPostComposesHeaderRows()
             "showEmoticons",
             "showMediaLabel",
             "mediaLabelText",
+            "labelSubtext",
             "emitterStartFrame",
             "emitterFrequencyFrames",
         ],

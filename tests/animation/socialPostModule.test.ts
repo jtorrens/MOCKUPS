@@ -126,6 +126,7 @@ test("Social Post owns structure-projected Runtime row sections", () => {
     "showEmoticons",
     "showMediaLabel",
     "mediaLabelText",
+    "labelSubtext",
     "emitterStartFrame",
     "emitterFrequencyFrames",
   ]);
@@ -800,15 +801,18 @@ test("Design Play samples media and reaction frames from the same playhead", () 
   }
 });
 
-test("Reel media label follows the media box with independent visibility, text and placement", () => {
+test("Reel Label uses the full screen with either Media visibility and independent text tracks", () => {
   const source = fixture("reel");
   const config = JSON.parse(source.configJson);
   config.socialPost.showReactionEmitter = true;
   const runtime = { ...JSON.parse(source.designPreviewJson), showMediaLabel: true,
-    mediaVisible: false, mediaLabelText: "100", showEmoticons: true };
+    mediaVisible: false, mediaLabelText: "100", labelSubtext: "00:10", showEmoticons: true };
   const animation = { schemaVersion: 2, tracks: [{ fieldId: "mediaLabelText", targetId: "", keyframes: [
     { id: "a", frame: 0, value: "100", interpolation: "hold" },
     { id: "b", frame: 10, value: "110", interpolation: "linear" },
+  ] }, { fieldId: "labelSubtext", targetId: "", keyframes: [
+    { id: "sub-a", frame: 0, value: "00:10", interpolation: "hold" },
+    { id: "sub-b", frame: 10, value: "00:20", interpolation: "linear" },
   ] }] };
   const draw = () => socialPostModuleToRenderable({ ...source, localFrame: 5, configJson: JSON.stringify(config),
     instanceJson: JSON.stringify({ animation }), designPreviewJson: JSON.stringify(runtime), runtimeContractJson: JSON.stringify(runtime) });
@@ -818,9 +822,18 @@ test("Reel media label follows the media box with independent visibility, text a
   const index = tree.children!.indexOf(label);
   assert.ok(tree.children!.findIndex(n => n.id === "module.core.socialPost.media") < index);
   assert.ok(index < tree.children!.findIndex(n => n.id === "component.reactionEmitter"));
-  const box = requiredNode(tree, "component.media").box!;
-  assert.equal(label.box.x, box.x);
-  assert.ok(Math.abs(label.box.y + label.box.height - box.y - box.height) < 1e-6);
+  assert.ok(findNodeBy(label, child => child.text === "00:15"));
+  const screen = source.rootPreviewFrame ?? source.previewFrame;
+  assert.equal(label.box.x, screen.screenX);
+  assert.ok(Math.abs(label.box.y + label.box.height - screen.screenY - screen.screenHeight) < 1e-6);
+  config.socialPost.mediaHeightMode = "fixed";
+  config.socialPost.mediaHeight = 120;
+  runtime.mediaVisible = true;
+  assert.deepEqual(draw().children!.find(n => findNodeBy(n, child => child.text === "105"))!.box, label.box);
+  config.socialPost.showMedia = false;
+  const withoutMedia = draw();
+  assert.equal(findNode(withoutMedia, "module.core.socialPost.media"), undefined);
+  assert.deepEqual(withoutMedia.children!.find(n => findNodeBy(n, child => child.text === "105"))!.box, label.box);
   config.socialPost.mediaLabelPlacement.offsetX += 12;
   const moved = draw().children!.find(n => findNodeBy(n, child => child.text === "105"))!;
   assert.ok(moved.box!.x > label.box.x);
