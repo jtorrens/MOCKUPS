@@ -82,7 +82,7 @@ internal static class ModuleInstanceAnimationValueResolver
                 elapsedFrame,
                 durationFrames))!;
         }
-        if (kind == ValueKind.StringSingleLine && destination.Interpolation == "linear"
+        if (kind is (ValueKind.StringSingleLine or ValueKind.StringMultiline) && destination.Interpolation == "linear"
             && Text(source.Value, out var startText)
             && Text(destination.Value, out var endText))
         {

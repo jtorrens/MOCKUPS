@@ -544,6 +544,7 @@ internal sealed class RuntimeInputsCollectionEditor
                 try
                 {
                     if (!await _resetTestValues(owner.Node)) return;
+                    _mountedSurface = null;
                     _onChanged();
                     _reloadAndSelect?.Invoke(owner.Node);
                 }

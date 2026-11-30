@@ -1448,6 +1448,7 @@ test("a nested full-screen Media keeps the exact root Screen coordinates", () =>
   const runtime = JSON.parse(source.designPreviewJson) as Record<string, unknown>;
   const messageTemplate = (runtime.messages as Array<Record<string, unknown>>)[0]!;
   runtime.messages = [{
+    ...structuredClone(messageTemplate),
     id: "fullscreen-image",
     actorId: runtime.actorId,
     actor: runtime.actor,

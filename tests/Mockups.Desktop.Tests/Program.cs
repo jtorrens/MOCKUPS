@@ -25685,6 +25685,7 @@ static void RuntimeControlsResolveActiveFrameValue()
         counter.UpsertKeyframe("text", "", 10, JsonValue.Create(end)!, "linear");
         var track = Required(counter.Track("text", ""));
         Equal(middle, ModuleInstanceAnimationValueResolver.ResolveDisplayValue(track, 5, JsonValue.Create("")!, ValueKind.StringSingleLine));
+        Equal(middle, ModuleInstanceAnimationValueResolver.ResolveDisplayValue(track, 5, JsonValue.Create("")!, ValueKind.StringMultiline));
     }
 
     var document = EmptyDocument();
@@ -26919,7 +26920,7 @@ static void AnimatableFieldVocabularyIsConstrained()
                 "animatable",
                 "Conversation message Button Runtime field"));
             SequenceEqual(
-                ["hold"],
+                field["id"]!.GetValue<string>() == "sampleText" ? ["hold", "linear"] : new[] { "hold" },
                 JsonPath.RequiredArray(
                         field,
                         "animationInterpolations",

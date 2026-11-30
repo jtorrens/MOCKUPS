@@ -21,7 +21,7 @@ export type ResolvedParameterAnimation = {
 export function parameterAnimationValueKind(kind: unknown) {
   if (kind === "IntegerPair") return "integerPair";
   if (kind === "DecimalPair") return "decimalPair";
-  if (kind === "StringSingleLine") return "text";
+  if (kind === "StringSingleLine" || kind === "StringMultiline") return "text";
   return undefined;
 }
 

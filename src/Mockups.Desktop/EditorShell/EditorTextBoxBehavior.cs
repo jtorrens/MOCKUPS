@@ -73,6 +73,13 @@ internal static class EditorTextBoxBehavior
         var multiline = input is TextBox { AcceptsReturn: true };
         input.AddHandler(InputElement.KeyDownEvent, (_, args) =>
         {
+            if (args.Key == Key.Enter && args.KeyModifiers == KeyModifiers.Shift
+                && input is TextBox { AcceptsReturn: true, IsReadOnly: false } textBox)
+            {
+                textBox.SelectedText = Environment.NewLine;
+                args.Handled = true;
+                return;
+            }
             if (args.Key != Key.Enter || (multiline && args.KeyModifiers != KeyModifiers.None))
                 return;
 

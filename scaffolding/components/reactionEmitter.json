@@ -131,7 +131,23 @@
         "defaultValue": "true",
         "source": "runtime",
         "uiOrigin": "self",
-        "uiOrder": 10
+        "uiOrder": 10,
+        "minimum": 0,
+        "maximum": 1,
+        "increment": 1,
+        "tableId": "",
+        "resolvedJsonKey": "",
+        "componentType": "",
+        "options": [],
+        "pairFirstLabel": "",
+        "pairSecondLabel": "",
+        "uiGroupId": "",
+        "uiGroupLabel": "",
+        "uiParentGroupId": "",
+        "visibleWhenPath": "",
+        "visibleWhenValue": "",
+        "transition": null,
+        "unit": ""
       },
       {
         "id": "startFrame",
@@ -146,7 +162,19 @@
         "minimum": 0,
         "maximum": 2147483647,
         "increment": 1,
-        "unit": "frames"
+        "unit": "frames",
+        "tableId": "",
+        "resolvedJsonKey": "",
+        "componentType": "",
+        "options": [],
+        "pairFirstLabel": "",
+        "pairSecondLabel": "",
+        "uiGroupId": "",
+        "uiGroupLabel": "",
+        "uiParentGroupId": "",
+        "visibleWhenPath": "",
+        "visibleWhenValue": "",
+        "transition": null
       },
       {
         "id": "frequencyFrames",
@@ -161,7 +189,19 @@
         "minimum": 1,
         "maximum": 10000,
         "increment": 1,
-        "unit": "frames"
+        "unit": "frames",
+        "tableId": "",
+        "resolvedJsonKey": "",
+        "componentType": "",
+        "options": [],
+        "pairFirstLabel": "",
+        "pairSecondLabel": "",
+        "uiGroupId": "",
+        "uiGroupLabel": "",
+        "uiParentGroupId": "",
+        "visibleWhenPath": "",
+        "visibleWhenValue": "",
+        "transition": null
       }
     ],
     "collections": [

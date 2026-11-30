@@ -50,7 +50,8 @@
       "incomingCallNotification",
       "gallery",
       "callParticipant",
-      "contentRow"
+      "contentRow",
+      "reactionEmitter"
     ]
   },
   "owners": {

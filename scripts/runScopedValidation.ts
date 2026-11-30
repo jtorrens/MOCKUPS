@@ -241,7 +241,7 @@ export function planScopedValidation(
     }
     if (["linearLabelText.ts", "LinearLabelText.cs", "ModuleInstanceAnimationValueResolver.cs",
         "parameterAnimationResolver.ts", "runtimeNestedAnimationFields.ts", "runtimePreviewDocumentContract.ts"].some(name => file.endsWith("/" + name))
-      || file === "scaffolding/components/label.json") {
+      || file === "scaffolding/components/label.json" || file === "scaffolding/modules/module_core_socialPost.json") {
       previewTests.add("tests/animation/parameterAnimationResolver.test.ts");
       previewTests.add("tests/animation/socialPostModule.test.ts");
       add(npmStep("desktop:linear-label", "test:focus:desktop", "Editor text values match the active animation frame",
