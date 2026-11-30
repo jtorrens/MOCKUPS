@@ -500,7 +500,8 @@
         "surface",
         "textInputBar",
         "iconRow",
-        "reactionEmitter"
+        "reactionEmitter",
+        "label"
       ]
     },
     "module.core.videoCall": {

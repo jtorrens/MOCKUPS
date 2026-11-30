@@ -33,7 +33,7 @@ internal static class SocialPostModuleConfigContract
                 "footerSurfaceSlot",
                 "footerRowGapToken",
                 "footerRows",
-                "mediaSlot",
+                "mediaSlot", "mediaLabelSlot", "mediaLabelPlacement",
                 "mediaPadding",
                 "showMedia",
                 "mediaHeightMode",
@@ -72,6 +72,8 @@ internal static class SocialPostModuleConfigContract
         foreach (var key in new[] { "headerLayout", "footerLayout", "messageLayout", "galleryLayout", "actionsLayout", "textInputLayout", "keyboardLayout" })
             ModuleSectionLayoutContract.Validate(socialPost, key, owner);
         ValidateSlot(socialPost, "actionsSlot", owner);
+        ValidateSlot(socialPost, "mediaLabelSlot", owner);
+        _ = AlignmentPlacementValue.Parse(JsonPath.RequiredObject(socialPost, "mediaLabelPlacement", owner).ToJsonString());
         ValidateSlot(socialPost, "reactionEmitterSlot", owner);
         _ = AlignmentPlacementValue.Parse(JsonPath.RequiredObject(socialPost, "reactionEmitterPlacement", owner).ToJsonString());
         if (JsonPath.RequiredNumber(socialPost, "galleryFloatHeight", owner) <= 0)

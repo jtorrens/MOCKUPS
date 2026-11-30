@@ -461,6 +461,20 @@ internal static class GeneratedModuleScaffoldConfigRegistry
             ["socialPost", "mediaHeightMode"],
             "",
             []),
+        ["module.core.socialPost.mediaLabel"] = new(
+            "module.core.socialPost",
+            "module.core.socialPost.mediaLabel",
+            ValueKind.ComponentVariantSlot,
+            ["socialPost", "mediaLabelSlot"],
+            "label",
+            []),
+        ["module.core.socialPost.mediaLabelPlacement"] = new(
+            "module.core.socialPost",
+            "module.core.socialPost.mediaLabelPlacement",
+            ValueKind.AlignmentPlacement,
+            ["socialPost", "mediaLabelPlacement"],
+            "",
+            []),
         ["module.core.socialPost.mediaPadding"] = new(
             "module.core.socialPost",
             "module.core.socialPost.mediaPadding",

@@ -124,6 +124,8 @@ test("Social Post owns structure-projected Runtime row sections", () => {
     "mediaSource",
     "mediaVisible",
     "showEmoticons",
+    "showMediaLabel",
+    "mediaLabelText",
   ]);
   assert.deepEqual(runtime.collections.map(({ id }) => id), [
     "socialPostRows",
@@ -773,4 +775,32 @@ test("Design Play samples media and reaction frames from the same playhead", () 
     assert.equal(resolveSocialPostModule(source).mediaCurrentTimeSeconds, runtime.currentTimeSeconds);
     assert.equal(Boolean(findNode(socialPostModuleToRenderable(source), "emission.birth:0")), frame >= 38);
   }
+});
+
+test("Reel media label follows the media box with independent visibility, text and placement", () => {
+  const source = fixture("reel");
+  const config = JSON.parse(source.configJson);
+  config.socialPost.showReactionEmitter = true;
+  const runtime = { ...JSON.parse(source.designPreviewJson), showMediaLabel: true,
+    mediaVisible: false, mediaLabelText: "100", showEmoticons: true };
+  const animation = { schemaVersion: 2, tracks: [{ fieldId: "mediaLabelText", targetId: "", keyframes: [
+    { id: "a", frame: 0, value: "100", interpolation: "hold" },
+    { id: "b", frame: 10, value: "110", interpolation: "linear" },
+  ] }] };
+  const draw = () => socialPostModuleToRenderable({ ...source, localFrame: 5, configJson: JSON.stringify(config),
+    instanceJson: JSON.stringify({ animation }), designPreviewJson: JSON.stringify(runtime), runtimeContractJson: JSON.stringify(runtime) });
+  const tree = draw();
+  const label = tree.children!.find(n => findNodeBy(n, child => child.text === "105"))!;
+  assert.ok(label?.box);
+  const index = tree.children!.indexOf(label);
+  assert.ok(tree.children!.findIndex(n => n.id === "module.core.socialPost.media") < index);
+  assert.ok(index < tree.children!.findIndex(n => n.id === "component.reactionEmitter"));
+  const box = requiredNode(tree, "component.media").box!;
+  assert.equal(label.box.x, box.x);
+  assert.ok(Math.abs(label.box.y + label.box.height - box.y - box.height) < 1e-6);
+  config.socialPost.mediaLabelPlacement.offsetX += 12;
+  const moved = draw().children!.find(n => findNodeBy(n, child => child.text === "105"))!;
+  assert.ok(moved.box!.x > label.box.x);
+  runtime.showMediaLabel = false;
+  assert.equal(findNodeBy(draw(), n => n.text === "105"), undefined);
 });

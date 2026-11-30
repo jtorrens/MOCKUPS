@@ -1,3 +1,5 @@
+import { eventBurst, liveBurstEvents } from "./eventBurst.js";
+import { currentBoundaryLocalFrame } from "./previewFrameContext.js";
 import type { DesignPreviewPayload } from "./designPreviewPayload.js";
 import { parseObject, requiredObjectArray } from "./previewJsonHelpers.js";
 import { requiredBoolean, requiredNumberValue, requiredRecord, requiredString } from "./previewValueHelpers.js";
@@ -28,6 +30,32 @@ function burstDestinations(triggerId: string, count: number) {
   return destinations;
 }
 
+function automaticEmissions(config: Record<string, unknown>, frame: number, duration: number, ids: string[]) {
+  const start = integer(config, "startFrame", 0, 2147483647);
+  const frequency = integer(config, "frequencyFrames", 1, 10000);
+  const variation = integer(config, "variationFrames", 0, 10000);
+  const burst = eventBurst(config.burst);
+  const catalog = ids.map(id => ({ id, emissions: [] as Array<Record<string, unknown>> }));
+  if (!catalog.length || frame < start) return catalog;
+  const minimumGap = Math.max(1, frequency - variation);
+  const gapRange = frequency + variation - minimumGap + 1;
+  const oldest = frame - burst.lastOffset - duration + 1;
+  let index = variation === 0 ? Math.max(0, Math.ceil((oldest - start) / frequency)) : 0;
+  let triggerFrame = start + index * frequency;
+  while (triggerFrame <= frame) {
+    const triggerId = "automatic:" + index;
+    if (triggerFrame >= oldest) {
+      for (const birth of liveBurstEvents(triggerId, frame - triggerFrame, duration, burst)) {
+        const choice = Math.floor(unitSample(birth.id + ":reaction") * catalog.length);
+        catalog[choice]!.emissions.push(birth);
+      }
+    }
+    triggerFrame += minimumGap + Math.floor(unitSample(triggerId + ":gap") * gapRange);
+    index++;
+  }
+  return catalog;
+}
+
 export function resolveReactionEmitterComponent(payload: DesignPreviewPayload): ReactionEmitterDesignContract {
   const config = requiredRecord(parseObject(payload.configJson), "reactionEmitter", "Reaction Emitter");
   const runtime = parseObject(payload.designPreviewJson);
@@ -44,11 +72,17 @@ export function resolveReactionEmitterComponent(payload: DesignPreviewPayload): 
   const fadeStart = integer(config, "fadeStart", 0, 100) / 100;
   const particles: ReactionEmitterDesignContract["particles"] = [];
   const catalog = requiredObjectArray(runtime, "catalog", "Reaction Emitter");
-  for (const item of requiredBoolean(runtime, "showEmoticons", "Reaction Emitter") ? catalog : []) {
+  const mode = requiredString(config, "emissionMode", "Reaction Emitter");
+  if (mode !== "manual" && mode !== "automatic") throw new Error("Invalid Reaction Emitter emission mode");
+  const visible = requiredBoolean(runtime, "showEmoticons", "Reaction Emitter");
+  const activeCatalog = visible && mode === "automatic"
+    ? automaticEmissions(config, currentBoundaryLocalFrame(payload), duration, [...glyphs.keys()])
+    : catalog;
+  const destinationsByTrigger = new Map<string, number[]>();
+  for (const item of visible ? activeCatalog : []) {
     const itemId = requiredString(item, "id", "Emission item");
     const glyph = glyphs.get(itemId);
     if (!glyph) throw new Error(`Unknown emission reaction '${itemId}'`);
-    const destinationsByTrigger = new Map<string, number[]>();
     for (const event of requiredObjectArray(item, "emissions", "Emission item")) {
       const id = requiredString(event, "id", "Emission id");
       const age = integer(event, "age", 0, Number.MAX_SAFE_INTEGER);

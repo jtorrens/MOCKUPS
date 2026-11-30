@@ -10,3 +10,14 @@ export function eventBurst(value: unknown) {
     throw new Error("Event burst count or interval is out of range");
   return { count, interval, lastOffset: (count - 1) * interval };
 }
+
+/** Iterate just the live births of one trigger, independently of how it was scheduled. */
+export function* liveBurstEvents(triggerId: string, age: number, duration: number, burst: ReturnType<typeof eventBurst>) {
+  if (age < 0 || age >= burst.lastOffset + duration) return;
+  const first = burst.interval === 0 ? 0 : Math.max(0, Math.floor((age - duration) / burst.interval) + 1);
+  const last = burst.interval === 0 ? burst.count - 1 : Math.min(burst.count - 1, Math.floor(age / burst.interval));
+  for (let index = first; index <= last; index++) {
+    yield { id: triggerId + ":" + index, triggerId, burstIndex: index, burstCount: burst.count,
+      age: age - index * burst.interval };
+  }
+}

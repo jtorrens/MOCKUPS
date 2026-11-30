@@ -32,7 +32,8 @@
       "surface",
       "textInputBar",
       "iconRow",
-      "reactionEmitter"
+      "reactionEmitter",
+      "label"
     ]
   },
   "owners": {
@@ -1506,6 +1507,17 @@
         "alignY": 1,
         "offsetX": 0,
         "offsetY": 0
+      },
+      "mediaLabelSlot": {
+        "variantReference": "component_project_foqn_s2_label::variant::default",
+        "overrides": {}
+      },
+      "mediaLabelPlacement": {
+        "mode": "insideEdge",
+        "alignX": 0,
+        "alignY": 1,
+        "offsetX": 0,
+        "offsetY": 0
       }
     }
   },
@@ -1977,6 +1989,41 @@
         "source": "runtime",
         "uiOrigin": "self",
         "uiOrder": 10
+      },
+      {
+        "id": "showMediaLabel",
+        "jsonKey": "showMediaLabel",
+        "label": "Show label",
+        "kind": "boolean",
+        "valueKind": "Boolean",
+        "defaultValue": "false",
+        "source": "runtime",
+        "uiOrigin": "self",
+        "uiGroupId": "mediaLabel",
+        "uiGroupLabel": "Media label",
+        "uiOrder": 10,
+        "animatable": true,
+        "animationInterpolations": [
+          "hold"
+        ]
+      },
+      {
+        "id": "mediaLabelText",
+        "jsonKey": "mediaLabelText",
+        "label": "Text",
+        "kind": "text",
+        "valueKind": "StringSingleLine",
+        "defaultValue": "",
+        "source": "runtime",
+        "uiOrigin": "self",
+        "uiGroupId": "mediaLabel",
+        "uiGroupLabel": "Media label",
+        "uiOrder": 20,
+        "animatable": true,
+        "animationInterpolations": [
+          "hold",
+          "linear"
+        ]
       }
     ],
     "collections": [
@@ -3391,7 +3438,9 @@
       }
     },
     "mediaVisible": true,
-    "galleryMediaVisible": true
+    "galleryMediaVisible": true,
+    "showMediaLabel": false,
+    "mediaLabelText": ""
   },
   "metadata": {
     "note": "Social Post defines its two-row header and one padded Media section."
@@ -4853,6 +4902,17 @@
         "reactionEmitterPlacement": {
           "mode": "insideEdge",
           "alignX": 0.5,
+          "alignY": 1,
+          "offsetX": 0,
+          "offsetY": 0
+        },
+        "mediaLabelSlot": {
+          "variantReference": "component_project_foqn_s2_label::variant::default",
+          "overrides": {}
+        },
+        "mediaLabelPlacement": {
+          "mode": "insideEdge",
+          "alignX": 0,
           "alignY": 1,
           "offsetX": 0,
           "offsetY": 0
@@ -6566,6 +6626,17 @@
           "reactionEmitterPlacement": {
             "mode": "insideEdge",
             "alignX": 0.5,
+            "alignY": 1,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "mediaLabelSlot": {
+            "variantReference": "component_project_foqn_s2_label::variant::default",
+            "overrides": {}
+          },
+          "mediaLabelPlacement": {
+            "mode": "insideEdge",
+            "alignX": 0,
             "alignY": 1,
             "offsetX": 0,
             "offsetY": 0
@@ -8417,6 +8488,62 @@
       "motionTiming": null,
       "unit": "",
       "embeddedSlot": null
+    },
+    {
+      "id": "module.core.socialPost.mediaLabel",
+      "label": "Label Variant",
+      "valueKind": "ComponentVariantSlot",
+      "jsonPath": [
+        "socialPost",
+        "mediaLabelSlot"
+      ],
+      "defaultValue": "{\"variantReference\":\"component_project_foqn_s2_label::variant::default\",\"overrides\":{}}",
+      "isEditable": true,
+      "options": [],
+      "optionSource": "None",
+      "pairLabels": null,
+      "number": null,
+      "componentVariantType": "label",
+      "synchronizedVariantReferenceJsonPaths": [],
+      "runtimeInputComponentVariantFieldId": "",
+      "runtimeCollectionComponentVariantFieldId": "",
+      "componentInputBindings": null,
+      "imagePreview": null,
+      "recordReference": null,
+      "motionTiming": null,
+      "unit": "",
+      "embeddedSlot": {
+        "componentType": "label",
+        "label": "Media label",
+        "recordClassId": "component.label"
+      },
+      "structuredCollection": null
+    },
+    {
+      "id": "module.core.socialPost.mediaLabelPlacement",
+      "label": "Label placement",
+      "valueKind": "AlignmentPlacement",
+      "jsonPath": [
+        "socialPost",
+        "mediaLabelPlacement"
+      ],
+      "defaultValue": "{\"mode\":\"insideEdge\",\"alignX\":0,\"alignY\":1,\"offsetX\":0,\"offsetY\":0}",
+      "isEditable": true,
+      "options": [],
+      "optionSource": "None",
+      "pairLabels": null,
+      "number": null,
+      "componentVariantType": "",
+      "synchronizedVariantReferenceJsonPaths": [],
+      "runtimeInputComponentVariantFieldId": "",
+      "runtimeCollectionComponentVariantFieldId": "",
+      "componentInputBindings": null,
+      "structuredCollection": null,
+      "imagePreview": null,
+      "recordReference": null,
+      "motionTiming": null,
+      "unit": "",
+      "embeddedSlot": null
     }
   ],
   "editorLayout": {
@@ -8609,6 +8736,24 @@
               }
             ],
             "presentation": "separatedSections"
+          },
+          {
+            "id": "mediaLabel",
+            "label": "Media label",
+            "order": 20,
+            "visible": true,
+            "fields": [
+              {
+                "id": "module.core.socialPost.mediaLabel",
+                "order": 10,
+                "visible": true
+              },
+              {
+                "id": "module.core.socialPost.mediaLabelPlacement",
+                "order": 20,
+                "visible": true
+              }
+            ]
           }
         ]
       },

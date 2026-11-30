@@ -1,5 +1,5 @@
 import { linearLabelText } from "./linearLabelText.js";
-import { eventBurst } from "./eventBurst.js";
+import { eventBurst, liveBurstEvents } from "./eventBurst.js";
 import { optionalString, requiredString } from "./componentResolverCommon.js";
 import { optionalObjectArray } from "./previewJsonHelpers.js";
 import { requiredNumberValue } from "./previewValueHelpers.js";
@@ -142,13 +142,8 @@ export function resolveTimelineEvents(animation: JsonRecord, fieldId: string, ta
     if (typeof key.id !== "string" || !key.id.trim() || key.interpolation !== "hold") {
       throw new Error(`Event track '${fieldId}' requires stable ids and hold keyframes`);
     }
-    const first = burst.interval === 0 ? 0 : Math.max(0, Math.floor((age - duration) / burst.interval) + 1);
-    const last = burst.interval === 0 ? burst.count - 1 : Math.min(burst.count - 1, Math.floor(age / burst.interval));
-    for (let index = first; index <= last; index++) {
-      events.push({
-        id: key.id + ":" + index, triggerId: key.id, burstIndex: index, burstCount: burst.count,
-        value: key.value, age: age - index * burst.interval,
-      });
+    for (const birth of liveBurstEvents(key.id, age, duration, burst)) {
+      events.push({ ...birth, value: key.value });
     }
   }
   return events;

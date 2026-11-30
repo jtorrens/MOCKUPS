@@ -115,6 +115,12 @@ public static class GeneratedModuleScaffoldEmbeddedSlots
             "component.media",
             ["socialPost", "mediaSlot"]),
         new(
+            "module.core.socialPost.mediaLabel",
+            "label",
+            "Media label",
+            "component.label",
+            ["socialPost", "mediaLabelSlot"]),
+        new(
             "module.core.socialPost.messageBubble",
             "bubble",
             "Bubble",

@@ -64,7 +64,11 @@
       "burst": {
         "count": 1,
         "intervalFrames": 0
-      }
+      },
+      "emissionMode": "manual",
+      "startFrame": 0,
+      "frequencyFrames": 30,
+      "variationFrames": 0
     }
   },
   "defaultVariant": {
@@ -107,7 +111,11 @@
         "burst": {
           "count": 1,
           "intervalFrames": 0
-        }
+        },
+        "emissionMode": "manual",
+        "startFrame": 0,
+        "frequencyFrames": 30,
+        "variationFrames": 0
       }
     }
   },
@@ -634,6 +642,135 @@
       "valuePattern": "",
       "valuePatternMessage": "",
       "embeddedSlot": null
+    },
+    {
+      "id": "component.reactionEmitter.emissionMode",
+      "label": "Emission mode",
+      "valueKind": "OptionToken",
+      "jsonPath": [
+        "reactionEmitter",
+        "emissionMode"
+      ],
+      "defaultValue": "manual",
+      "isEditable": true,
+      "options": [
+        {
+          "value": "manual",
+          "label": "Manual",
+          "colorHex": null,
+          "isNeutral": false,
+          "groupValue": "",
+          "groupLabel": "",
+          "localLabel": ""
+        },
+        {
+          "value": "automatic",
+          "label": "Automatic",
+          "colorHex": null,
+          "isNeutral": false,
+          "groupValue": "",
+          "groupLabel": "",
+          "localLabel": ""
+        }
+      ],
+      "pairLabels": null,
+      "number": null,
+      "componentInputBindings": null,
+      "structuredCollection": null,
+      "componentVariantType": "",
+      "runtimeInputComponentVariantFieldId": "",
+      "unit": "",
+      "helpText": "",
+      "valuePattern": "",
+      "valuePatternMessage": "",
+      "embeddedSlot": null
+    },
+    {
+      "id": "component.reactionEmitter.startFrame",
+      "label": "Start frame",
+      "valueKind": "Integer",
+      "jsonPath": [
+        "reactionEmitter",
+        "startFrame"
+      ],
+      "defaultValue": "0",
+      "isEditable": true,
+      "options": [],
+      "pairLabels": null,
+      "number": {
+        "minimum": 0,
+        "maximum": 2147483647,
+        "increment": 1,
+        "decimalPlaces": 0,
+        "useSlider": false
+      },
+      "componentInputBindings": null,
+      "structuredCollection": null,
+      "componentVariantType": "",
+      "runtimeInputComponentVariantFieldId": "",
+      "unit": "",
+      "helpText": "",
+      "valuePattern": "",
+      "valuePatternMessage": "",
+      "embeddedSlot": null
+    },
+    {
+      "id": "component.reactionEmitter.frequencyFrames",
+      "label": "Frequency (frames)",
+      "valueKind": "Integer",
+      "jsonPath": [
+        "reactionEmitter",
+        "frequencyFrames"
+      ],
+      "defaultValue": "30",
+      "isEditable": true,
+      "options": [],
+      "pairLabels": null,
+      "number": {
+        "minimum": 1,
+        "maximum": 10000,
+        "increment": 1,
+        "decimalPlaces": 0,
+        "useSlider": false
+      },
+      "componentInputBindings": null,
+      "structuredCollection": null,
+      "componentVariantType": "",
+      "runtimeInputComponentVariantFieldId": "",
+      "unit": "",
+      "helpText": "",
+      "valuePattern": "",
+      "valuePatternMessage": "",
+      "embeddedSlot": null
+    },
+    {
+      "id": "component.reactionEmitter.variationFrames",
+      "label": "Variation ± (frames)",
+      "valueKind": "Integer",
+      "jsonPath": [
+        "reactionEmitter",
+        "variationFrames"
+      ],
+      "defaultValue": "0",
+      "isEditable": true,
+      "options": [],
+      "pairLabels": null,
+      "number": {
+        "minimum": 0,
+        "maximum": 10000,
+        "increment": 1,
+        "decimalPlaces": 0,
+        "useSlider": false
+      },
+      "componentInputBindings": null,
+      "structuredCollection": null,
+      "componentVariantType": "",
+      "runtimeInputComponentVariantFieldId": "",
+      "unit": "",
+      "helpText": "",
+      "valuePattern": "",
+      "valuePatternMessage": "",
+      "embeddedSlot": null
     }
   ],
   "editorLayout": {
@@ -757,13 +894,33 @@
             "visible": true,
             "fields": [
               {
+                "id": "component.reactionEmitter.emissionMode",
+                "visible": true,
+                "order": 10
+              },
+              {
+                "id": "component.reactionEmitter.startFrame",
+                "visible": true,
+                "order": 20
+              },
+              {
+                "id": "component.reactionEmitter.frequencyFrames",
+                "visible": true,
+                "order": 30
+              },
+              {
+                "id": "component.reactionEmitter.variationFrames",
+                "visible": true,
+                "order": 40
+              },
+              {
                 "id": "component.reactionEmitter.count",
-                "order": 10,
+                "order": 50,
                 "visible": true
               },
               {
                 "id": "component.reactionEmitter.intervalFrames",
-                "order": 20,
+                "order": 60,
                 "visible": true
               }
             ]

@@ -98,3 +98,36 @@ test("each burst assigns one stable horizontal destination per zone from a share
     assert.deepEqual(at(16, interval), group);
   }
 });
+
+test("automatic emission uses reproducible per-birth choices, bounded gaps and overlapping bursts", () => {
+  const source = committedComponentFixture("reactionEmitter");
+  const config = JSON.parse(source.configJson);
+  Object.assign(config.reactionEmitter, { emissionMode: "automatic", startFrame: 27,
+    frequencyFrames: 3, variationFrames: 1, burst: { count: 3, intervalFrames: 2 }, duration: 8 });
+  const at = (frame: number) => resolveReactionEmitterComponent({ ...source, localFrame: frame,
+    configJson: JSON.stringify(config), designPreviewJson: JSON.stringify({ showEmoticons: true, catalog: [] }) }).particles;
+  assert.deepEqual(at(26), []);
+  assert.deepEqual(at(27).map(p => p.id), ["automatic:0:0"]);
+  assert.ok(at(29).some(p => p.id === "automatic:0:1"));
+  assert.ok(at(31).some(p => p.id === "automatic:0:2"));
+  assert.ok(at(31).some(p => p.id === "automatic:1:0"));
+  const seen = new Set<string>();
+  const starts: number[] = [];
+  const glyphs = new Set<string>();
+  for (let frame = 27; frame <= 80; frame++) {
+    for (const p of at(frame)) {
+      glyphs.add(p.glyph);
+      if (p.id.endsWith(":0") && !seen.has(p.id)) starts.push(frame);
+      seen.add(p.id);
+    }
+  }
+  assert.ok(glyphs.size > 1);
+  const gaps = starts.slice(1).map((frame, i) => frame - starts[i]!);
+  assert.ok(gaps.every(gap => gap >= 2 && gap <= 4));
+  assert.ok(new Set(gaps).size > 1);
+  const late = at(80);
+  at(27);
+  assert.deepEqual(at(80), late);
+  Object.assign(config.reactionEmitter, { frequencyFrames: 30, variationFrames: 0 });
+  assert.deepEqual(at(57).map(p => p.id), ["automatic:1:0"]);
+});

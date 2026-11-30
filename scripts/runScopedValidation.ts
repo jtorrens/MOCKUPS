@@ -215,7 +215,8 @@ export function planScopedValidation(
       ));
     }
     if (file === "scaffolding/modules/module_core_socialPost.json" || file.toLowerCase().includes("reactionemitter")
-      || file.endsWith("/socialPostModuleRenderable.ts") || file.endsWith("/previewGeometryHelpers.ts")
+      || file.startsWith("src/desktop-preview/socialPostModule") || file.endsWith("/renderableRootOverlays.ts")
+      || file.endsWith("/previewGeometryHelpers.ts")
       || ["DictionaryIntegerControl.cs", "DesignPreviewPlaybackFrameProjection.cs", "eventBurst.ts", "EventBurst.cs", "RuntimeCollectionItemPresentation.cs",
         "ModuleInstanceAnimationEditor.cs", "DesignPreviewTestValues.cs", "RuntimeInputsCollectionEditor.cs", "ComponentPreviewTransientState.cs",
         "EditorPreviewController.cs", "ComponentInputsPanel.cs", "DesignPreviewInputPreparer.cs",

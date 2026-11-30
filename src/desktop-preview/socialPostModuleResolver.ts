@@ -113,6 +113,10 @@ export function resolveSocialPostModule(
     showFooter: requiredBoolean(socialPost, "showFooter", "module.core.socialPost"),
     showReactionEmitter: requiredBoolean(socialPost, "showReactionEmitter", "module.core.socialPost")
       && requiredBoolean(preview, "showEmoticons", "module.core.socialPost"),
+    mediaLabelSlot: requiredTypedSlot(socialPost, componentBaseConfigs, "mediaLabelSlot", "label"),
+    mediaLabelPlacement: requiredPlacement(socialPost, "mediaLabelPlacement", "module.core.socialPost"),
+    showMediaLabel: requiredBoolean(preview, "showMediaLabel", "module.core.socialPost"),
+    mediaLabelText: requiredPossiblyEmptyString(preview, "mediaLabelText", "module.core.socialPost"),
     reactionEmitterPlacement: requiredPlacement(socialPost, "reactionEmitterPlacement", "module.core.socialPost"),
     reactionEmitterSlot: requiredTypedSlot(socialPost, componentBaseConfigs, "reactionEmitterSlot", "reactionEmitter"),
     reactionCatalog: requiredObjectArray(preview, "reactionCatalog", "module.core.socialPost"),

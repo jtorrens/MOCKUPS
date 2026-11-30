@@ -456,6 +456,16 @@ the stable trigger id. All particles start at the placed origin and move toward
 their destinations in proportion to their rise. Projection retains the original
 birth index and total count even when only part of the burst is alive.
 
+Manual emission uses the authored catalog event tracks. In Automatic mode the emitter
+Variant schedules bursts on its local frame clock. The first burst starts at
+`startFrame`; each following gap is an integer from
+`max(1, frequencyFrames - variationFrames)` through `frequencyFrames + variationFrames`.
+Each birth independently samples the configured catalog with replacement. Its
+burst index drives both the stable identity and the existing dispersion rule.
+Both modes use the same count, interval, lifetime and live-birth projection.
+Automatic events occupy the existing owner interval and never extend it. Seeking
+backwards, playing and rendering the same frame reproduce the same particles.
+
 ## Action transport
 
 Every Test Values action uses the same frame transport. Dragging its slider
