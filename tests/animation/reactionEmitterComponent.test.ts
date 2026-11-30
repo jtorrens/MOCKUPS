@@ -36,7 +36,7 @@ test("reaction glyphs grow from configured scale and opacity and expire at the e
     const catalog = emitter.reactions.map(({ id }: { id: string }) => ({
       id, emissions: resolveTimelineEvents(animation, "emit", id, frame, emitter.duration, emitter.burst),
     }));
-    const prepared = { ...payload, designPreviewJson: JSON.stringify({ showEmoticons: true, catalog }) };
+    const prepared = { ...payload, designPreviewJson: JSON.stringify({ ...JSON.parse(payload.designPreviewJson), showEmoticons: true, catalog }) };
     return reactionEmitterComponentToRenderable(prepared, resolveReactionEmitterComponent(prepared)).children!;
   };
   const first = at(0)[0]!;
@@ -59,7 +59,7 @@ test("emitter travel uses the root screen height and a fixed bottom-center origi
   Object.assign(config.reactionEmitter, { duration: 48, riseHeightPercent: 50, dispersionWidth: 80 });
   payload.configJson = JSON.stringify(config);
   payload.rootPreviewFrame = { ...payload.previewFrame, screenWidth: 360, screenHeight: 800 };
-  payload.designPreviewJson = JSON.stringify({ showEmoticons: true, catalog: [{ id: "heart", emissions: [{ id: "k:1", triggerId: "k", burstIndex: 1, burstCount: 2, value: "emit", age: 24 }] }] });
+  payload.designPreviewJson = JSON.stringify({ ...JSON.parse(payload.designPreviewJson), showEmoticons: true, catalog: [{ id: "heart", emissions: [{ id: "k:1", triggerId: "k", burstIndex: 1, burstCount: 2, value: "emit", age: 24 }] }] });
   const emitter = resolveReactionEmitterComponent(payload);
   const group = reactionEmitterComponentToRenderable(payload, emitter, { x: 10, y: 20, width: 100, height: 200 });
   const box = group.children![0]!.box!;
@@ -76,7 +76,7 @@ test("each burst assigns one stable horizontal destination per zone from a share
     const emissions = resolveTimelineEvents(animation, "emit", "heart", frame, 20, { count: 3, intervalFrames });
     const catalog = [{ id: "heart", emissions }];
     return resolveReactionEmitterComponent({ ...payload,
-      designPreviewJson: JSON.stringify({ showEmoticons: true, catalog }),
+      designPreviewJson: JSON.stringify({ ...JSON.parse(payload.designPreviewJson), showEmoticons: true, catalog }),
     }).particles;
   };
   for (const interval of [0, 5]) {
@@ -102,10 +102,10 @@ test("each burst assigns one stable horizontal destination per zone from a share
 test("automatic emission uses reproducible per-birth choices, bounded gaps and overlapping bursts", () => {
   const source = committedComponentFixture("reactionEmitter");
   const config = JSON.parse(source.configJson);
-  Object.assign(config.reactionEmitter, { emissionMode: "automatic", startFrame: 27,
-    frequencyFrames: 3, variationFrames: 1, burst: { count: 3, intervalFrames: 2 }, duration: 8 });
+  const runtime = { ...JSON.parse(source.designPreviewJson), startFrame: 27, frequencyFrames: 3 };
+  Object.assign(config.reactionEmitter, { emissionMode: "automatic", variationFrames: 1, burst: { count: 3, intervalFrames: 2 }, duration: 8 });
   const at = (frame: number) => resolveReactionEmitterComponent({ ...source, localFrame: frame,
-    configJson: JSON.stringify(config), designPreviewJson: JSON.stringify({ showEmoticons: true, catalog: [] }) }).particles;
+    configJson: JSON.stringify(config), designPreviewJson: JSON.stringify({ ...runtime, showEmoticons: true, catalog: [] }) }).particles;
   assert.deepEqual(at(26), []);
   assert.deepEqual(at(27).map(p => p.id), ["automatic:0:0"]);
   assert.ok(at(29).some(p => p.id === "automatic:0:1"));
@@ -128,6 +128,7 @@ test("automatic emission uses reproducible per-birth choices, bounded gaps and o
   const late = at(80);
   at(27);
   assert.deepEqual(at(80), late);
-  Object.assign(config.reactionEmitter, { frequencyFrames: 30, variationFrames: 0 });
+  runtime.frequencyFrames = 30;
+  config.reactionEmitter.variationFrames = 0;
   assert.deepEqual(at(57).map(p => p.id), ["automatic:1:0"]);
 });

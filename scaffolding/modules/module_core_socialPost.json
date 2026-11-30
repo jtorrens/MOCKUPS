@@ -2024,6 +2024,40 @@
           "hold",
           "linear"
         ]
+      },
+      {
+        "id": "emitterStartFrame",
+        "jsonKey": "emitterStartFrame",
+        "label": "Start frame",
+        "kind": "number",
+        "valueKind": "Integer",
+        "defaultValue": "0",
+        "source": "runtime",
+        "uiOrigin": "self",
+        "uiOrder": 20,
+        "minimum": 0,
+        "maximum": 2147483647,
+        "increment": 1,
+        "unit": "frames",
+        "uiGroupId": "emitterGeneral",
+        "uiGroupLabel": "Reaction Emitter"
+      },
+      {
+        "id": "emitterFrequencyFrames",
+        "jsonKey": "emitterFrequencyFrames",
+        "label": "Frequency (frames)",
+        "kind": "number",
+        "valueKind": "Integer",
+        "defaultValue": "30",
+        "source": "runtime",
+        "uiOrigin": "self",
+        "uiOrder": 30,
+        "minimum": 1,
+        "maximum": 10000,
+        "increment": 1,
+        "unit": "frames",
+        "uiGroupId": "emitterGeneral",
+        "uiGroupLabel": "Reaction Emitter"
       }
     ],
     "collections": [
@@ -3440,7 +3474,9 @@
     "mediaVisible": true,
     "galleryMediaVisible": true,
     "showMediaLabel": false,
-    "mediaLabelText": ""
+    "mediaLabelText": "",
+    "emitterStartFrame": 0,
+    "emitterFrequencyFrames": 30
   },
   "metadata": {
     "note": "Social Post defines its two-row header and one padded Media section."

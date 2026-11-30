@@ -111,6 +111,8 @@ export function resolveSocialPostModule(
     textInputLayout: requiredModuleSectionLayout(socialPost, "textInputLayout", "module.core.socialPost"),
     keyboardLayout: requiredModuleSectionLayout(socialPost, "keyboardLayout", "module.core.socialPost"),
     showFooter: requiredBoolean(socialPost, "showFooter", "module.core.socialPost"),
+    emitterStartFrame: requiredNumber(preview, "emitterStartFrame", "module.core.socialPost"),
+    emitterFrequencyFrames: requiredNumber(preview, "emitterFrequencyFrames", "module.core.socialPost"),
     showReactionEmitter: requiredBoolean(socialPost, "showReactionEmitter", "module.core.socialPost")
       && requiredBoolean(preview, "showEmoticons", "module.core.socialPost"),
     mediaLabelSlot: requiredTypedSlot(socialPost, componentBaseConfigs, "mediaLabelSlot", "label"),

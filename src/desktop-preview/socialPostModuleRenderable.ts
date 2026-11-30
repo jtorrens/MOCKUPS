@@ -208,7 +208,10 @@ export function socialPostModuleToRenderable(
   const emitter = contract.showReactionEmitter
     ? placeRenderableNode(
         componentNode(payload, componentBaseConfigs, "reactionEmitter", contract.reactionEmitterSlot,
-          { catalog: contract.reactionCatalog, showEmoticons: contract.showReactionEmitter }, undefined, screen),
+          {
+            catalog: contract.reactionCatalog, showEmoticons: contract.showReactionEmitter,
+            startFrame: contract.emitterStartFrame, frequencyFrames: contract.emitterFrequencyFrames,
+          }, undefined, screen),
         screen, scalePlacement(contract.reactionEmitterPlacement, scale),
       )
     : undefined;

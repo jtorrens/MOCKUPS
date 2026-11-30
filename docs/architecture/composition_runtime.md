@@ -675,7 +675,7 @@ Each Social Post Variant owns an enable switch, a fixed Reaction Emitter slot an
 origin (standard alignment and offsets). The module places the emitter using the
 full-size glyph bounds. Standalone Design previews use a fixed bottom-center origin.
 The post draws that Component across the Screen above Media and Gallery and below
-interface layers. Each Screen owns `showEmoticons` and the `emit` tracks of its
+interface layers. Each Screen supplies `emitterStartFrame` and `emitterFrequencyFrames` to the emitter’s general Runtime Inputs `startFrame` and `frequencyFrames`. Each Screen owns `showEmoticons` and the `emit` tracks of its
 `reactionCatalog` items. Each track uses the stable emoticon id as its target.
 The shared Variant switch and the Screen switch must both be enabled to display
 particles. Changing either switch preserves all item keyframes. The projected catalog and event timing both use the effective emitter

@@ -30,9 +30,14 @@ function burstDestinations(triggerId: string, count: number) {
   return destinations;
 }
 
-function automaticEmissions(config: Record<string, unknown>, frame: number, duration: number, ids: string[]) {
-  const start = integer(config, "startFrame", 0, 2147483647);
-  const frequency = integer(config, "frequencyFrames", 1, 10000);
+function automaticEmissions(
+  config: Record<string, unknown>,
+  start: number,
+  frequency: number,
+  frame: number,
+  duration: number,
+  ids: string[],
+) {
   const variation = integer(config, "variationFrames", 0, 10000);
   const burst = eventBurst(config.burst);
   const catalog = ids.map(id => ({ id, emissions: [] as Array<Record<string, unknown>> }));
@@ -59,6 +64,8 @@ function automaticEmissions(config: Record<string, unknown>, frame: number, dura
 export function resolveReactionEmitterComponent(payload: DesignPreviewPayload): ReactionEmitterDesignContract {
   const config = requiredRecord(parseObject(payload.configJson), "reactionEmitter", "Reaction Emitter");
   const runtime = parseObject(payload.designPreviewJson);
+  const start = integer(runtime, "startFrame", 0, 2147483647);
+  const frequency = integer(runtime, "frequencyFrames", 1, 10000);
   const glyphs = new Map<string, string>();
   for (const item of requiredObjectArray(config, "reactions", "Reaction Emitter")) {
     const id = requiredString(item, "id", "Reaction id");
@@ -76,7 +83,7 @@ export function resolveReactionEmitterComponent(payload: DesignPreviewPayload): 
   if (mode !== "manual" && mode !== "automatic") throw new Error("Invalid Reaction Emitter emission mode");
   const visible = requiredBoolean(runtime, "showEmoticons", "Reaction Emitter");
   const activeCatalog = visible && mode === "automatic"
-    ? automaticEmissions(config, currentBoundaryLocalFrame(payload), duration, [...glyphs.keys()])
+    ? automaticEmissions(config, start, frequency, currentBoundaryLocalFrame(payload), duration, [...glyphs.keys()])
     : catalog;
   const destinationsByTrigger = new Map<string, number[]>();
   for (const item of visible ? activeCatalog : []) {

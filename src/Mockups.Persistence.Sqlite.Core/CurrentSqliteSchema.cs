@@ -244,7 +244,7 @@ internal static class CurrentSqliteSchema
           last_error TEXT NOT NULL
         );
 
-        PRAGMA user_version = 45;
+        PRAGMA user_version = 46;
         """;
 
 }

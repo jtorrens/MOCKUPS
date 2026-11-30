@@ -29008,6 +29008,8 @@ static void SocialPostComposesHeaderRows()
             "showEmoticons",
             "showMediaLabel",
             "mediaLabelText",
+            "emitterStartFrame",
+            "emitterFrequencyFrames",
         ],
         inputs.Select((input) => input.Id).ToList());
     var collections = RuntimeInputDefinitionReader.ReadCollections(preview, config);

@@ -126,6 +126,8 @@ test("Social Post owns structure-projected Runtime row sections", () => {
     "showEmoticons",
     "showMediaLabel",
     "mediaLabelText",
+    "emitterStartFrame",
+    "emitterFrequencyFrames",
   ]);
   assert.deepEqual(runtime.collections.map(({ id }) => id), [
     "socialPostRows",
@@ -715,6 +717,27 @@ test("Reel action and footer labels consume independent Screen Runtime values", 
     assert.equal(at(2).mediaCurrentTimeSeconds, 0.28);
   }
  });
+
+test("Screens sharing an emitter slot forward independent start frames and frequencies", () => {
+  const source = fixture("reel");
+  const config = JSON.parse(source.configJson);
+  config.socialPost.showReactionEmitter = true;
+  config.socialPost.reactionEmitterSlot.overrides = { reactionEmitter: {
+    emissionMode: "automatic", variationFrames: 0, duration: 1, burst: { count: 1, intervalFrames: 0 },
+  } };
+  const draw = (start: number, frequency: number, frame: number) => {
+    const runtime = { ...JSON.parse(source.designPreviewJson), showEmoticons: true,
+      emitterStartFrame: start, emitterFrequencyFrames: frequency };
+    return requiredNode(socialPostModuleToRenderable({ ...source, localFrame: frame,
+      configJson: JSON.stringify(config), designPreviewJson: JSON.stringify(runtime),
+      runtimeContractJson: JSON.stringify(runtime) }), "component.reactionEmitter").children!;
+  };
+  assert.deepEqual(draw(27, 25, 26), []);
+  assert.deepEqual(draw(27, 25, 27).map(node => node.id), ["emission.automatic:0:0"]);
+  assert.deepEqual(draw(27, 25, 52).map(node => node.id), ["emission.automatic:1:0"]);
+  assert.deepEqual(draw(27, 30, 52), []);
+  assert.deepEqual(draw(22, 30, 52).map(node => node.id), ["emission.automatic:1:0"]);
+});
 
 test("Social Post draws each Screen's emissions above its media and below its interface", () => {
   const source = fixture("reel");

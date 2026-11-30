@@ -457,7 +457,7 @@ their destinations in proportion to their rise. Projection retains the original
 birth index and total count even when only part of the burst is alive.
 
 Manual emission uses the authored catalog event tracks. In Automatic mode the emitter
-Variant schedules bursts on its local frame clock. The first burst starts at
+schedules bursts on its local frame clock. Start frame and frequency are general integer Runtime Inputs, owned per Screen or by the standalone Design fixture. Variation, emission mode, count and interval are Variant settings. The first burst starts at
 `startFrame`; each following gap is an integer from
 `max(1, frequencyFrames - variationFrames)` through `frequencyFrames + variationFrames`.
 Each birth independently samples the configured catalog with replacement. Its

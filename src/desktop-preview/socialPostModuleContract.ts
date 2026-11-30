@@ -41,6 +41,8 @@ export interface SocialPostModuleContract {
   showFooter: boolean;
   showActions: boolean;
   showReactionEmitter: boolean;
+  emitterStartFrame: number;
+  emitterFrequencyFrames: number;
   reactionEmitterPlacement: AlignmentPlacementContract;
   reactionEmitterSlot: SocialPostComponentSlot;
   reactionCatalog: Record<string, unknown>[];
