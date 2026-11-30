@@ -130,7 +130,7 @@ export function measuredLabelTextBlock(
   maximumWidth?: number,
 ) {
   const lines = maximumWidth === undefined
-    ? [text]
+    ? text.split(/\r\n|\r|\n/u)
     : measuredWrappedTextLines(text, typography, Math.max(1, maximumWidth));
   return {
     lines,

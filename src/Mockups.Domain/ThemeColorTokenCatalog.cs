@@ -25,6 +25,7 @@ public static class ThemeColorTokenCatalog
         Token("theme.colors.text", ["modes", "light", "colors", "text"], ["modes", "dark", "colors", "text"]),
         Token("theme.colors.textPrimary", ["modes", "light", "colors", "textPrimary"], ["modes", "dark", "colors", "textPrimary"]),
         Token("theme.colors.textSecondary", ["modes", "light", "colors", "textSecondary"], ["modes", "dark", "colors", "textSecondary"]),
+        Token("theme.colors.textInverse", ["modes", "light", "colors", "textInverse"], ["modes", "dark", "colors", "textInverse"]),
         Token("theme.colors.icon", ["modes", "light", "colors", "icon"], ["modes", "dark", "colors", "icon"]),
         Token("theme.colors.button", ["modes", "light", "colors", "button"], ["modes", "dark", "colors", "button"]),
         Token("theme.colors.field", ["modes", "light", "colors", "field"], ["modes", "dark", "colors", "field"]),

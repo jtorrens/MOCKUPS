@@ -206,7 +206,13 @@ export function planScopedValidation(
       typecheck = true;
       continue;
     }
-    if (file.includes("ThemeToken") || file.includes("FieldDefinition")
+    if (file.endsWith("/EditorTextBoxBehavior.cs") || file.endsWith("/FieldDefinition.cs")
+        || file.endsWith("/DictionaryTextControl.cs")) {
+      add(npmStep("desktop:text-confirmation", "test:focus:desktop",
+        "Dictionary text edits preserve line breaks and commit on confirmation",
+        ["--", "--exact", "dictionary free-form inputs commit only on confirmation"]));
+    }
+    if (file.includes("ThemeColorTokenCatalog") || file.includes("ThemeToken") || file.includes("FieldDefinition")
         || file.includes("RuntimeInputDefinition") || file.startsWith("scaffolding/")) {
       add(npmStep(
         "application:theme-token-families", "test:focus:application",

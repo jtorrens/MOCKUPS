@@ -49,7 +49,6 @@ public enum TextEntryCommitTrigger
 {
     None,
     EnterOrFocusLoss,
-    FocusLoss,
 }
 
 public enum ContinuousCommitTrigger
@@ -68,6 +67,7 @@ public static class ValueKindCommitContract
     public static ValueKindCommitPolicy Require(ValueKind kind) => kind switch
     {
         ValueKind.StringSingleLine
+            or ValueKind.StringMultiline
             or ValueKind.IntegerPair
             or ValueKind.DecimalPair
             or ValueKind.DirectoryPath
@@ -85,10 +85,6 @@ public static class ValueKindCommitContract
                 TextEntryCommitTrigger.EnterOrFocusLoss,
                 ContinuousCommitTrigger.InteractionEnd,
                 false),
-        ValueKind.StringMultiline => new(
-            TextEntryCommitTrigger.FocusLoss,
-            ContinuousCommitTrigger.None,
-            false),
         ValueKind.Alpha
             or ValueKind.HueDegrees
             => new(

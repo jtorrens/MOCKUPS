@@ -70,17 +70,18 @@ internal static class EditorTextBoxBehavior
         {
             if (CanCommit()) commit();
         };
-        input.KeyDown += (_, args) =>
+        var multiline = input is TextBox { AcceptsReturn: true };
+        input.AddHandler(InputElement.KeyDownEvent, (_, args) =>
         {
-            if (args.Key != Key.Enter
-                || trigger != TextEntryCommitTrigger.EnterOrFocusLoss)
+            if (args.Key != Key.Enter || (multiline && args.KeyModifiers != KeyModifiers.None))
                 return;
 
+            if (multiline) args.Handled = true;
             Dispatcher.UIThread.Post(() =>
             {
                 if (CanCommit()) commit();
             });
-        };
+        }, multiline ? RoutingStrategies.Tunnel : RoutingStrategies.Bubble);
     }
 
     private static TextBoxInteractionState EnsureInteractionState(TextBox textBox)

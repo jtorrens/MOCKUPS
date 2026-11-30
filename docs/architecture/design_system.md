@@ -23,6 +23,8 @@ Theme tokens are semantic values, not UI styling shortcuts. Components refer
 to tokens and global Palette Color ids; resolution to the active Production's
 required RGB values and final light/dark values happens in the Preview pipeline.
 
+`theme.colors.textInverse` owns an editable Light/Dark palette pair. Each mode initially uses the opposite mode’s primary text color.
+
 Positive and negative actions use `theme.colors.positive` and
 `theme.colors.negative`; their foreground uses `theme.colors.onAction`.
 Components never hardcode resolved RGB values. A direct Palette id is stable

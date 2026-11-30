@@ -837,6 +837,15 @@ test("Reel Label uses the full screen with either Media visibility and independe
   config.socialPost.mediaLabelPlacement.offsetX += 12;
   const moved = draw().children!.find(n => findNodeBy(n, child => child.text === "105"))!;
   assert.ok(moved.box!.x > label.box.x);
+  animation.tracks.length = 0;
+  runtime.mediaLabelText = "Title\nSecond";
+  runtime.labelSubtext = "Caption\nFourth";
+  const multiline = draw();
+  const lines = ["Title", "Second", "Caption", "Fourth"].map(
+    text => findNodeBy(multiline, node => node.text === text)!.box!,
+  );
+  assert.ok(lines[1]!.y >= lines[0]!.y + lines[0]!.height - 1e-6);
+  assert.ok(lines[3]!.y >= lines[2]!.y + lines[2]!.height - 1e-6);
   runtime.showMediaLabel = false;
-  assert.equal(findNodeBy(draw(), n => n.text === "105"), undefined);
+  assert.equal(findNodeBy(draw(), n => n.text === "Title"), undefined);
 });

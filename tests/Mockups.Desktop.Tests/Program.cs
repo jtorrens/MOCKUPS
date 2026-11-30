@@ -3136,7 +3136,7 @@ static void ValueKindsOwnCommitPolicy()
         TextEntryCommitTrigger.EnterOrFocusLoss,
         ValueKindCommitContract.Require(ValueKind.StringSingleLine).TextEntry);
     Equal(
-        TextEntryCommitTrigger.FocusLoss,
+        TextEntryCommitTrigger.EnterOrFocusLoss,
         ValueKindCommitContract.Require(ValueKind.StringMultiline).TextEntry);
     Equal(
         ContinuousCommitTrigger.InteractionEnd,
@@ -3220,6 +3220,26 @@ static void DictionaryFreeFormInputsCommitOnlyOnConfirmation()
     textBox.RaiseEvent(new FocusChangedEventArgs(InputElement.LostFocusEvent));
     Dispatcher.UIThread.RunJobs();
     Equal("Shot renamed", textCommits.Single());
+
+    var multiline = new DictionaryTextControl(
+        new FieldDefinition("test.caption", "Caption", ValueKind.StringMultiline), "Caption");
+    var multilineCommits = new List<string>();
+    multiline.ValueCommitted += (_, value) => multilineCommits.Add(value);
+    var caption = multiline.Children.OfType<TextBox>().Single();
+    caption.CaretIndex = "Caption".Length;
+    void PressEnter(KeyModifiers modifiers)
+    {
+        caption.RaiseEvent(new KeyEventArgs
+        {
+            RoutedEvent = InputElement.KeyDownEvent, Key = Key.Enter, KeyModifiers = modifiers,
+        });
+        Dispatcher.UIThread.RunJobs();
+    }
+    PressEnter(KeyModifiers.Shift);
+    Equal("Caption" + Environment.NewLine, caption.Text);
+    Equal(0, multilineCommits.Count);
+    PressEnter(KeyModifiers.None);
+    Equal("Caption" + Environment.NewLine, multilineCommits.Single());
 
     var definition = new FieldDefinition(
         "test.gradientHeight",

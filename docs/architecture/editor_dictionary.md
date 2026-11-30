@@ -22,7 +22,7 @@ and commit behavior are defined first.
 
 `ValueKindCommitContract` is the single owner of persistence timing. Free-form
 single-line text, paths, colors and numeric entry remain local until Enter or
-focus loss; multiline text commits on focus loss so Enter remains content.
+focus loss. Multiline text uses the same commit triggers. Shift+Enter inserts a line break.
 Continuous controls publish transient values while moving and commit once when
 the interaction ends. Discrete selectors commit immediately. Controls and
 concrete editors never add a timer, debounce or field-specific trigger.

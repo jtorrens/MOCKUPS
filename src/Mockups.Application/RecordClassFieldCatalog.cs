@@ -433,6 +433,7 @@ public static class RecordClassFieldCatalog
         ["theme.colors.text"] = new("theme.colors.text", "Text", ValueKind.PaletteColorPair, PairLabels: LightDarkPairLabels),
         ["theme.colors.textPrimary"] = new("theme.colors.textPrimary", "Text primary", ValueKind.PaletteColorPair, PairLabels: LightDarkPairLabels),
         ["theme.colors.textSecondary"] = new("theme.colors.textSecondary", "Text secondary", ValueKind.PaletteColorPair, PairLabels: LightDarkPairLabels),
+        ["theme.colors.textInverse"] = new("theme.colors.textInverse", "Text inverse", ValueKind.PaletteColorPair, PairLabels: LightDarkPairLabels),
         ["theme.colors.icon"] = new("theme.colors.icon", "Icon", ValueKind.PaletteColorPair, PairLabels: LightDarkPairLabels),
         ["theme.colors.button"] = new("theme.colors.button", "Button", ValueKind.PaletteColorPair, PairLabels: LightDarkPairLabels),
         ["theme.colors.field"] = new("theme.colors.field", "Field", ValueKind.PaletteColorPair, PairLabels: LightDarkPairLabels),

@@ -687,7 +687,7 @@ The independent Label card owns the fixed Label slot, exact Variant, local
 Overrides and placement relative to the entire device screen. The Screen Payload
 Label category owns visibility, text and subtext. Existing tracks retain the
 stable field ids `showMediaLabel` and `mediaLabelText`. The second line uses
-`labelSubtext`. Both strings support independent Hold and Linear interpolation.
+`labelSubtext`. Both strings preserve authored line breaks and support independent Hold and Linear interpolation.
 The label occupies no flow height and paints above Media and below reactions
 and interface layers, including when the Media section is absent.
 
