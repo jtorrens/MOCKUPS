@@ -50,13 +50,14 @@ test("Media visibility holds until its keyframe and preserves the playing video 
     const tree = mediaComponentToRenderable(payload, media);
     assert.equal(media.playbackState, "playing");
     assert.equal(media.sourceUri, values.mediaSource);
-    assert.ok(nodes(tree).some(node => node.id === media.id + ".controls"));
+    assert.equal(nodes(tree).some(node => node.id === media.id + ".controls"), frame === 9);
     assert.equal(nodes(tree).some(node => node.type === "cutout"), frame === 9);
     if (frame === 9) visibleBox = tree.box;
     else {
       assert.deepEqual(tree.box, visibleBox);
+      assert.deepEqual(tree.children, []);
       const hidden = mediaComponentToRenderable(payload, { ...media, mediaCutout: false });
-      assert.ok(nodes(hidden).every(node => node.id !== media.id + ".visualClip"));
+      assert.deepEqual(hidden, tree);
     }
   }
 });

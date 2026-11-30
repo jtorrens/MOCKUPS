@@ -59,6 +59,10 @@ function mediaComponentToRenderableForBoxes(
   media: MediaDesignContract,
   boxes: MediaRenderBoxes,
 ): RenderableNode {
+  if (!media.mediaVisible) {
+    return { id: media.id, type: "group", frame: 0, box: boxes.root, children: [] };
+  }
+
   const visualBox = mediaVisualBox(payload, media, boxes.media);
   const mediaSurfaceLayer = (
     render: typeof surfaceComponentBackgroundToRenderableAt,
@@ -76,9 +80,7 @@ function mediaComponentToRenderableForBoxes(
   const children = [
     ...mediaBars(payload, media, boxes),
     mediaSurfaceBackgroundNode,
-    ...(media.mediaVisible
-      ? [mediaVisualClipNode(payload, media, visualBox, [mediaContent(payload, media, visualBox)])]
-      : []),
+    mediaVisualClipNode(payload, media, visualBox, [mediaContent(payload, media, visualBox)]),
     mediaSurfaceBorderNode,
     ...(controlNodes.length > 0
       ? [mediaVisualClipNode(payload, media, visualBox, controlNodes, `${media.id}.controlsClip`)]
