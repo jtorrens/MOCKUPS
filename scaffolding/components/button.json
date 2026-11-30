@@ -667,7 +667,8 @@
         "uiOrder": 21,
         "animatable": true,
         "animationInterpolations": [
-          "hold"
+          "hold",
+          "linear"
         ],
         "animationTimeline": {
           "origin": {

@@ -630,6 +630,22 @@ test("Social Post rejects incomplete or unknown shared section layouts", () => {
   }
 });
 
+test("Reel action labels interpolate on the selected item's track", () => {
+  const source = fixture("reel");
+  const runtime = JSON.parse(source.designPreviewJson);
+  const targetId = runtime.socialPostActions[0].id;
+  const target = runtime.collections.find((collection: { id: string }) => collection.id === "socialPostActions")
+    .fields.find((field: { id: string }) => field.id === "sampleText");
+  assert.deepEqual(target.animationInterpolations, ["hold", "linear"]);
+  const track = { fieldId: "sampleText", targetId, keyframes: [
+    { id: "start", frame: 0, value: "537", interpolation: "hold" },
+    { id: "end", frame: 10, value: "547", interpolation: "linear" },
+  ] };
+  const payload = { ...source, localFrame: 5, instanceJson: JSON.stringify({ animation: { schemaVersion: 2, tracks: [track] } }) };
+  const resolved = resolveSocialPostModule(payload);
+  assert.equal(resolved.actions.items[0].button.appearance.label?.text, "542");
+});
+
 test("Reel action and footer labels consume independent Screen Runtime values", () => {
   const source = fixture("reel");
   const configBefore = source.configJson;

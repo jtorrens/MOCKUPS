@@ -61,7 +61,7 @@ test("Button declares every scalar Runtime field as independently hold-animatabl
   ]);
   for (const input of preview.inputs) {
     assert.equal(input.animatable, true);
-    assert.deepEqual(input.animationInterpolations, ["hold"]);
+    assert.deepEqual(input.animationInterpolations, input.id === "sampleText" ? ["hold", "linear"] : ["hold"]);
     assert.deepEqual(input.animationTimeline, input.id === "accentType" || input.id === "accentActive"
       ? { origin: { kind: "ownerStart" }, extendsOwnerDuration: false }
       : { origin: { kind: "ownerStart" } });

@@ -25654,6 +25654,19 @@ static void ScreenTimelineSeparatesPlaybackAndEditingZones()
 
 static void RuntimeControlsResolveActiveFrameValue()
 {
+    foreach (var (start, end, middle) in new[] {
+        ("537", "547", "542"), ("1,00", "-2", "-0,50"), ("0.1", "0.2", "0.2"),
+        ("01:02", "00:58", "01:00"), ("00:59:58", "01:00:02", "01:00:00"),
+        ("01:30", "00:02:00", "01:30"), ("537", "Fin", "537"), ("01:60", "02:00", "01:60")
+    })
+    {
+        var counter = EmptyDocument();
+        counter.AddTrack("text", "", JsonValue.Create(start)!, "hold");
+        counter.UpsertKeyframe("text", "", 10, JsonValue.Create(end)!, "linear");
+        var track = Required(counter.Track("text", ""));
+        Equal(middle, ModuleInstanceAnimationValueResolver.ResolveDisplayValue(track, 5, JsonValue.Create("")!, ValueKind.StringSingleLine));
+    }
+
     var document = EmptyDocument();
     document.AddTrack("state", "slot-1", JsonValue.Create("clock")!, "hold");
     document.UpsertKeyframe("state", "slot-1", 10, JsonValue.Create("password")!, "hold");

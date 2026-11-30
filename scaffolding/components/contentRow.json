@@ -379,6 +379,11 @@
                 "avatar",
                 "label",
                 "icon"
+              ],
+              "animatable": true,
+              "animationInterpolations": [
+                "hold",
+                "linear"
               ]
             },
             {
@@ -411,6 +416,11 @@
               "enabledWhenItemValues": [
                 "avatar",
                 "label"
+              ],
+              "animatable": true,
+              "animationInterpolations": [
+                "hold",
+                "linear"
               ]
             },
             {

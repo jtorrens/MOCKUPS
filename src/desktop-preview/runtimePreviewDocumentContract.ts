@@ -1,7 +1,7 @@
 import type { DesignPreviewPayload } from "./designPreviewPayload.js";
 import { isRecord, optionalObject, optionalObjectArray, parseObject } from "./previewJsonHelpers.js";
 import { requiredRecord, requiredString } from "./previewValueHelpers.js";
-import { resolveParameterAnimation } from "./parameterAnimationResolver.js";
+import { parameterAnimationValueKind, resolveParameterAnimation } from "./parameterAnimationResolver.js";
 import { RuntimeOwnerTimeline } from "./runtimeOwnerTimeline.js";
 import { rootScreenFrame } from "./previewFrameContext.js";
 import { resolveRuntimeDocumentAnimationValues } from "./runtimeNestedAnimationFields.js";
@@ -324,8 +324,7 @@ function forwardedFrameValue(payload: DesignPreviewPayload) {
     const localFrame = timeline.temporalLocalFrame(source.fieldId, source.ownerId, rootScreenFrame(payload),
       source.ownerId && timeline.itemHasExplicitPresenceEnd(source.ownerId)
         ? timeline.itemPresenceEndFrame(source.ownerId, endFrame) : undefined);
-    const valueKind = source.definition.valueKind === "IntegerPair" ? "integerPair"
-      : source.definition.valueKind === "DecimalPair" ? "decimalPair" : undefined;
+    const valueKind = parameterAnimationValueKind(source.definition.valueKind);
     return resolveParameterAnimation(animation, source.fieldId, source.ownerId, localFrame, value, valueKind).value;
   };
 }

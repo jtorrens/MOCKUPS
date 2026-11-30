@@ -275,7 +275,7 @@ document remains the authored source; Conversation only consumes the resolved
 path projected for the requested Screen frame.
 
 Every scalar Icon Row Button Runtime value uses the same nested identity and
-only `hold` interpolation. This includes text, icon, sizes, Badge values,
+supports `hold` interpolation. Button label text also offers `linear`. Other discrete fields include icon, sizes, Badge values,
 colors, `enabled` and `pressed`. The complete ordered `buttonInputs`
 collection is retained in the owner payload; resolution changes only the
 declared scalar value without replacing ids, topology, order, the full Button
@@ -547,6 +547,14 @@ not insert a keyframe at the playhead. This policy belongs to the shared animati
 editor for every text field and target, independent of Module identity. A concrete
 Module must not apply a second text reveal after track resolution, while its
 composer and keyboard remain visible for the resolved field-completion interval.
+Literal Label text and subtext, including declared Content Row slots and Button labels,
+offer destination-owned linear interpolation. Two decimal strings use the greater
+fraction precision and a common decimal separator. Matching two- or three-part
+clocks count in base 60, with two-digit lower units in 00–59. Intermediate
+values round to the nearest displayed unit (ties away from zero). Incompatible
+strings hold the source until the destination. Exact keys preserve the authored
+string. Editor frame readout and capture follow the same rules as Preview and Render.
+
 Inserting a keyframe within a segment captures that exact resolved value and
 inherits the destination interpolation, preserving the segment before further
 editing.

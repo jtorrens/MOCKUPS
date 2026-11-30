@@ -1,7 +1,7 @@
 import { requiredNumberValue } from "./previewValueHelpers.js";
 import { optionalString, requiredRecord, requiredString } from "./componentResolverCommon.js";
 import { optionalObject, optionalObjectArray, requiredObjectArray, type JsonRecord } from "./previewJsonHelpers.js";
-import { resolveParameterAnimation, resolveTimelineEvents, type ResolvedParameterAnimation } from "./parameterAnimationResolver.js";
+import { parameterAnimationValueKind, resolveParameterAnimation, resolveTimelineEvents, type ResolvedParameterAnimation } from "./parameterAnimationResolver.js";
 
 export type RuntimeNestedAnimationField = {
   fieldId: string;
@@ -49,8 +49,7 @@ export function resolveRuntimeAnimationValues(
     if (!Object.hasOwn(field.values, field.jsonKey)) {
       throw new Error(`Runtime animation field '${field.fieldId}' is missing its prepared value '${field.jsonKey}'`);
     }
-    const valueKind = field.definition.valueKind === "IntegerPair" ? "integerPair"
-      : field.definition.valueKind === "DecimalPair" ? "decimalPair" : undefined;
+    const valueKind = parameterAnimationValueKind(field.definition.valueKind);
     const frame = localFrame(field.fieldId);
     let resolution: ResolvedParameterAnimation;
     if (Object.hasOwn(field.definition, "eventOutputJsonKey")) {

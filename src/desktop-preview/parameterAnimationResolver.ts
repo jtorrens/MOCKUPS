@@ -1,3 +1,4 @@
+import { linearLabelText } from "./linearLabelText.js";
 import { eventBurst } from "./eventBurst.js";
 import { optionalString, requiredString } from "./componentResolverCommon.js";
 import { optionalObjectArray } from "./previewJsonHelpers.js";
@@ -17,13 +18,20 @@ export type ResolvedParameterAnimation = {
   previousValue?: unknown;
 };
 
+export function parameterAnimationValueKind(kind: unknown) {
+  if (kind === "IntegerPair") return "integerPair";
+  if (kind === "DecimalPair") return "decimalPair";
+  if (kind === "StringSingleLine") return "text";
+  return undefined;
+}
+
 export function resolveParameterAnimation(
   animation: JsonRecord,
   fieldId: string,
   targetId: string,
   frame: number,
   baseValue: unknown,
-  valueKind?: "integerPair" | "decimalPair",
+  valueKind?: ReturnType<typeof parameterAnimationValueKind>,
 ): ResolvedParameterAnimation {
   const keyframes = parameterKeyframes(animation, fieldId, targetId);
   if (!keyframes) return { value: baseValue, animated: false };
@@ -89,7 +97,7 @@ export function resolveParameterAnimation(
     };
   }
   if ((destination.interpolation === "linear" || destination.interpolation === "easeInOut")
-      && valueKind
+      && (valueKind === "integerPair" || valueKind === "decimalPair")
       && typeof source.value === "string"
       && typeof destination.value === "string") {
     const sourcePair = numericPair(source.value);
@@ -112,7 +120,10 @@ export function resolveParameterAnimation(
     }
   }
   return {
-    value: source.value,
+    value: destination.interpolation === "linear" && valueKind === "text"
+      && typeof source.value === "string" && typeof destination.value === "string"
+      ? linearLabelText(source.value, destination.value, elapsedFrame, durationFrames)
+      : source.value,
     animated: true,
     sourceKeyframeFrame: source.frame,
     previousValue: destinationIndex > 1 ? keyframes[destinationIndex - 2]!.value : baseValue,

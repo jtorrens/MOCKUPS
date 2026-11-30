@@ -1718,7 +1718,12 @@
               "uiParentGroupId": "",
               "transition": null,
               "unit": "",
-              "uiOrder": 10
+              "uiOrder": 10,
+              "animatable": true,
+              "animationInterpolations": [
+                "hold",
+                "linear"
+              ]
             },
             {
               "id": "textMode",
@@ -1821,7 +1826,12 @@
               "uiParentGroupId": "",
               "transition": null,
               "unit": "",
-              "uiOrder": 20
+              "uiOrder": 20,
+              "animatable": true,
+              "animationInterpolations": [
+                "hold",
+                "linear"
+              ]
             },
             {
               "id": "subtextMode",
@@ -1998,7 +2008,12 @@
               "uiParentGroupId": "",
               "transition": null,
               "unit": "",
-              "uiOrder": 10
+              "uiOrder": 10,
+              "animatable": true,
+              "animationInterpolations": [
+                "hold",
+                "linear"
+              ]
             },
             {
               "id": "textMode",
@@ -2101,7 +2116,12 @@
               "uiParentGroupId": "",
               "transition": null,
               "unit": "",
-              "uiOrder": 20
+              "uiOrder": 20,
+              "animatable": true,
+              "animationInterpolations": [
+                "hold",
+                "linear"
+              ]
             },
             {
               "id": "subtextMode",
@@ -2278,7 +2298,12 @@
               "uiParentGroupId": "",
               "transition": null,
               "unit": "",
-              "uiOrder": 10
+              "uiOrder": 10,
+              "animatable": true,
+              "animationInterpolations": [
+                "hold",
+                "linear"
+              ]
             },
             {
               "id": "textMode",
@@ -2381,7 +2406,12 @@
               "uiParentGroupId": "",
               "transition": null,
               "unit": "",
-              "uiOrder": 20
+              "uiOrder": 20,
+              "animatable": true,
+              "animationInterpolations": [
+                "hold",
+                "linear"
+              ]
             },
             {
               "id": "subtextMode",
@@ -2666,7 +2696,8 @@
                     "uiOrder": 21,
                     "animatable": true,
                     "animationInterpolations": [
-                      "hold"
+                      "hold",
+                      "linear"
                     ],
                     "animationTimeline": {
                       "origin": {
@@ -3481,7 +3512,8 @@
                     "uiOrder": 21,
                     "animatable": true,
                     "animationInterpolations": [
-                      "hold"
+                      "hold",
+                      "linear"
                     ],
                     "animationTimeline": {
                       "origin": {
@@ -4296,7 +4328,8 @@
                     "uiOrder": 21,
                     "animatable": true,
                     "animationInterpolations": [
-                      "hold"
+                      "hold",
+                      "linear"
                     ],
                     "animationTimeline": {
                       "origin": {

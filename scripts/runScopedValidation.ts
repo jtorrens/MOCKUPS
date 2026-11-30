@@ -231,6 +231,14 @@ export function planScopedValidation(
         "Fixture event authoring shares the selected playhead and temporary Design state",
         ["--", "--exact", "Design event keys follow the fixture transport and reset"]));
     }
+    if (["linearLabelText.ts", "LinearLabelText.cs", "ModuleInstanceAnimationValueResolver.cs",
+        "parameterAnimationResolver.ts", "runtimeNestedAnimationFields.ts", "runtimePreviewDocumentContract.ts"].some(name => file.endsWith("/" + name))
+      || file === "scaffolding/components/label.json") {
+      previewTests.add("tests/animation/parameterAnimationResolver.test.ts");
+      previewTests.add("tests/animation/socialPostModule.test.ts");
+      add(npmStep("desktop:linear-label", "test:focus:desktop", "Editor text values match the active animation frame",
+        ["--", "--exact", "runtime controls resolve their value at the active owner frame"]));
+    }
     if (file === "src/desktop-preview/parameterAnimationResolver.ts"
       || file === "src/desktop-preview/socialPostModuleResolver.ts") {
       previewTests.add("tests/animation/parameterAnimationResolver.test.ts");

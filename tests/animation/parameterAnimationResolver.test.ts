@@ -88,6 +88,20 @@ test("declared numeric pairs interpolate without inferring string semantics", ()
   assert.equal(resolveParameterAnimation(data, "value", "", 2, "base").value, "0|10");
 });
 
+test("Label counters and clocks use destination precision and hold incompatible text", () => {
+  for (const [from, to, middle] of [
+    ["537", "547", "542"], ["1,00", "-2", "-0,50"], ["0.1", "0.2", "0.2"],
+    ["01:02", "00:58", "01:00"], ["00:59:58", "01:00:02", "01:00:00"],
+    ["01:30", "00:02:00", "01:30"], ["537", "Fin", "537"], ["01:60", "02:00", "01:60"],
+    ["9007199254740993", "9007199254740995", "9007199254740994"],
+  ]) {
+    const track = animation([{ frame: 0, value: from, interpolation: "hold" },
+      { frame: 10, value: to, interpolation: "linear" }]);
+    assert.equal(resolveParameterAnimation(track, "value", "", 5, "", "text").value, middle);
+    assert.equal(resolveParameterAnimation(track, "value", "", 10, "", "text").value, to);
+  }
+});
+
 test("write-on rewrites by grapheme for deletion and insertion", () => {
   const data = animation([
     { id: "k0", frame: 0, value: "A👨‍👩‍👧‍👦é", interpolation: "hold" },

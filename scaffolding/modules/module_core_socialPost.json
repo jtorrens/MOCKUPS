@@ -510,7 +510,8 @@
                         "uiOrder": 21,
                         "animatable": true,
                         "animationInterpolations": [
-                          "hold"
+                          "hold",
+                          "linear"
                         ],
                         "animationTimeline": {
                           "origin": {
@@ -2054,6 +2055,11 @@
                     "avatar",
                     "label",
                     "icon"
+                  ],
+                  "animatable": true,
+                  "animationInterpolations": [
+                    "hold",
+                    "linear"
                   ]
                 },
                 {
@@ -2069,6 +2075,11 @@
                   "enabledWhenItemValues": [
                     "avatar",
                     "label"
+                  ],
+                  "animatable": true,
+                  "animationInterpolations": [
+                    "hold",
+                    "linear"
                   ]
                 },
                 {
@@ -2228,6 +2239,11 @@
                     "avatar",
                     "label",
                     "icon"
+                  ],
+                  "animatable": true,
+                  "animationInterpolations": [
+                    "hold",
+                    "linear"
                   ]
                 },
                 {
@@ -2243,6 +2259,11 @@
                   "enabledWhenItemValues": [
                     "avatar",
                     "label"
+                  ],
+                  "animatable": true,
+                  "animationInterpolations": [
+                    "hold",
+                    "linear"
                   ]
                 },
                 {
@@ -2435,7 +2456,8 @@
             "uiOrder": 21,
             "animatable": true,
             "animationInterpolations": [
-              "hold"
+              "hold",
+              "linear"
             ],
             "animationTimeline": {
               "origin": {
@@ -3838,7 +3860,8 @@
                           "uiOrder": 21,
                           "animatable": true,
                           "animationInterpolations": [
-                            "hold"
+                            "hold",
+                            "linear"
                           ],
                           "animationTimeline": {
                             "origin": {
@@ -5373,7 +5396,8 @@
                             "uiOrder": 21,
                             "animatable": true,
                             "animationInterpolations": [
-                              "hold"
+                              "hold",
+                              "linear"
                             ],
                             "animationTimeline": {
                               "origin": {

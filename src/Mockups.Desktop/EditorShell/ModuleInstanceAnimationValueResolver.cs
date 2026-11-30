@@ -25,7 +25,7 @@ internal static class ModuleInstanceAnimationValueResolver
         JsonNode baseValue,
         ValueKind kind)
     {
-        var value = ResolveValue(track, frame, baseValue);
+        var value = ResolveValue(track, frame, baseValue, kind);
         if (kind == ValueKind.Boolean
             && value is JsonValue boolean
             && boolean.TryGetValue<bool>(out var flag))
@@ -48,7 +48,8 @@ internal static class ModuleInstanceAnimationValueResolver
     internal static JsonNode ResolveValue(
         AnimationTrackView track,
         double frame,
-        JsonNode baseValue)
+        JsonNode baseValue,
+        ValueKind kind)
     {
         var keyframes = track.Keyframes
             .Where((keyframe) => keyframe.Enabled && keyframe.Value is not null)
@@ -80,6 +81,12 @@ internal static class ModuleInstanceAnimationValueResolver
                 destinationText,
                 elapsedFrame,
                 durationFrames))!;
+        }
+        if (kind == ValueKind.StringSingleLine && destination.Interpolation == "linear"
+            && Text(source.Value, out var startText)
+            && Text(destination.Value, out var endText))
+        {
+            return JsonValue.Create(LinearLabelText.Interpolate(startText, endText, elapsedFrame, durationFrames))!;
         }
         if (destination.Interpolation is "linear" or "easeInOut"
             && TryNumber(source.Value, out var sourceNumber)
