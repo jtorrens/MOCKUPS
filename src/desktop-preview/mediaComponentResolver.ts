@@ -159,6 +159,7 @@ export function resolveMediaComponentFromRecords(
   );
   return {
     id,
+    mediaVisible: requiredBoolean(inputs, "mediaVisible", "component.media.input.mediaVisible"),
     mediaCutout: requiredBoolean(inputs, "mediaCutout", "component.media.input.mediaCutout"),
     sourceUri: requiredPossiblyEmptyString(
       inputs,

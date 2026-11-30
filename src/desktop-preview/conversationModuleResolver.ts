@@ -642,6 +642,7 @@ function conversationMessages(
       visibleAtFrame: 0,
       mediaType: messageMediaType(message, path),
       mediaSource: requiredPossiblyEmptyString(message, "mediaSource", `${path}.mediaSource`),
+      mediaVisible: requiredBoolean(message, "mediaVisible", `${path}.mediaVisible`),
       mediaCutout: requiredBoolean(message, "mediaCutout", `${path}.mediaCutout`),
       mediaSourceAnimated: optionalBoolean(message, "mediaSourceAnimated"),
       viewportSize: requiredString(message, "viewportSize", `${path}.viewportSize`),

@@ -391,6 +391,7 @@ function gallerySectionNode(
     contract.gallerySlot,
     {
       mediaDirectory: contract.galleryDirectory,
+      mediaVisible: contract.galleryMediaVisible,
       mediaCutout: contract.galleryMediaCutout,
       viewportSize: `${box.width / scale}|${box.height / scale}`,
       selectedIndex: contract.gallerySelectedIndex,
@@ -463,6 +464,7 @@ function mediaSectionNode(
         ...contract.mediaInputs,
         mediaSource: sourceUri,
         mediaType: projectMediaType(sourceUri),
+        mediaVisible: contract.mediaVisible,
         mediaCutout: contract.mediaCutout,
         mediaScale: contract.mediaScale,
         mediaOffset: contract.mediaOffset,

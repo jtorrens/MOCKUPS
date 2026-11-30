@@ -68,6 +68,8 @@ export function resolveGalleryComponent(payload: DesignPreviewPayload): GalleryD
     Math.round(selectedIndex),
     Math.max(0, sources.length - 1),
   );
+  const mediaVisible = requiredBoolean(inputs, "mediaVisible", "component.gallery.mediaVisible");
+  const mediaCutout = requiredBoolean(inputs, "mediaCutout", "component.gallery.mediaCutout");
   const items = sources.map((sourceUri, index): GalleryItemContract => {
     const selected = index === effectiveSelectedIndex;
     const id = stableMediaId(sourceUri);
@@ -78,7 +80,7 @@ export function resolveGalleryComponent(payload: DesignPreviewPayload): GalleryD
       media: resolveMediaComponentFromRecords(
         payload,
         normalMediaConfig,
-        mediaInputs(sourceUri, itemWidth, itemHeight, requiredBoolean(inputs, "mediaCutout", "component.gallery.mediaCutout")),
+        mediaInputs(sourceUri, itemWidth, itemHeight, mediaVisible, mediaCutout),
         baseConfigs,
         `component.gallery.item.${id}`,
       ),
@@ -139,8 +141,9 @@ function stableMediaId(sourceUri: string) {
   return sourceUri.replace(/[^a-zA-Z0-9_-]+/g, "_");
 }
 
-function mediaInputs(sourceUri: string, width: number, height: number, mediaCutout: boolean) {
+function mediaInputs(sourceUri: string, width: number, height: number, mediaVisible: boolean, mediaCutout: boolean) {
   return {
+    mediaVisible,
     mediaCutout,
     mediaSource: sourceUri,
     mediaType: projectMediaType(sourceUri),

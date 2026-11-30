@@ -263,6 +263,10 @@ export function planScopedValidation(
       previewTests.add("tests/animation/keyboardPopupGeometry.test.ts");
       typecheck = true;
     }
+    if (/^src\/desktop-preview\/(mediaComponent|galleryComponent|conversationModule|socialPostModule|bubbleComponent|callParticipantComponent|videoCallModule)/u.test(file)
+      || /^scaffolding\/(components\/(media|gallery|bubble|callParticipant)|modules\/module_core_(chat|socialPost|videoCall))\.json$/u.test(file)) {
+      previewTests.add("tests/animation/mediaCutout.test.ts");
+    }
     if (file === "src/desktop-preview/audioComponentResolver.ts"
       || file === "src/desktop-preview/audioComponentRenderable.ts"
       || file === "src/Mockups.Application/AudioComponentConfigContract.cs"

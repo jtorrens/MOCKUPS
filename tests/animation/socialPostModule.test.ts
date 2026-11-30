@@ -109,6 +109,7 @@ test("Social Post owns structure-projected Runtime row sections", () => {
     "motionElapsedMs",
     "showGallery",
     "galleryDirectory",
+    "galleryMediaVisible",
     "gallerySelectedIndex",
     "galleryScrollRow",
     "messageText",
@@ -121,6 +122,7 @@ test("Social Post owns structure-projected Runtime row sections", () => {
     "mediaCutout",
     "galleryMediaCutout",
     "mediaSource",
+    "mediaVisible",
     "showEmoticons",
   ]);
   assert.deepEqual(runtime.collections.map(({ id }) => id), [

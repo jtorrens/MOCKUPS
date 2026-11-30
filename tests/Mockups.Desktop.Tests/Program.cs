@@ -26817,7 +26817,7 @@ static void AnimatableFieldVocabularyIsConstrained()
         .Where(field => field["animatable"]?.GetValue<bool>() == true)
         .Select(field => field["id"]!.GetValue<string>());
     SequenceEqual(new[] { "actor", "headerSubtitle" }, screenAnimated);
-    SequenceEqual(new[] { "direction", "text", "keepCursorAfterWrite", "statusVisible", "status", "statusText", "mediaSource", "isPlaying", "fullScreen", "actionsRevealed", "showIconRow", "mediaCutout" }, messageAnimated);
+    SequenceEqual(new[] { "direction", "text", "keepCursorAfterWrite", "statusVisible", "status", "statusText", "mediaSource", "mediaVisible", "isPlaying", "fullScreen", "actionsRevealed", "showIconRow", "mediaCutout" }, messageAnimated);
     var buttonFieldIds = new[]
     {
         "enabled",
@@ -28978,6 +28978,7 @@ static void SocialPostComposesHeaderRows()
             "fullScreenTransition",
             "showGallery",
             "galleryDirectory",
+            "galleryMediaVisible",
             "gallerySelectedIndex",
             "galleryScrollRow",
             "messageText",
@@ -28990,6 +28991,7 @@ static void SocialPostComposesHeaderRows()
             "mediaCutout",
             "galleryMediaCutout",
             "mediaSource",
+            "mediaVisible",
             "showEmoticons",
         ],
         inputs.Select((input) => input.Id).ToList());

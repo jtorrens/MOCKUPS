@@ -184,7 +184,9 @@ export function resolveSocialPostModule(
       "mediaHeight",
       "module.core.socialPost.mediaHeight",
     )),
+    mediaVisible: requiredBoolean(preview, "mediaVisible", "module.core.socialPost.mediaVisible"),
     mediaCutout: requiredBoolean(preview, "mediaCutout", "module.core.socialPost.mediaCutout"),
+    galleryMediaVisible: requiredBoolean(preview, "galleryMediaVisible", "module.core.socialPost.galleryMediaVisible"),
     galleryMediaCutout: requiredBoolean(preview, "galleryMediaCutout", "module.core.socialPost.galleryMediaCutout"),
     mediaScale: Math.max(0.01, requiredNumber(
       preview,

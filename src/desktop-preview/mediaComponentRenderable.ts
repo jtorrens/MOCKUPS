@@ -72,12 +72,13 @@ function mediaComponentToRenderableForBoxes(
     );
   const mediaSurfaceBackgroundNode = mediaSurfaceLayer(surfaceComponentBackgroundToRenderableAt);
   const mediaSurfaceBorderNode = mediaSurfaceLayer(surfaceComponentBorderToRenderableAt);
-  const mediaContentNode = mediaContent(payload, media, visualBox);
   const controlNodes = mediaControlNodes(payload, media, visualBox);
   const children = [
     ...mediaBars(payload, media, boxes),
     mediaSurfaceBackgroundNode,
-    mediaVisualClipNode(payload, media, visualBox, [mediaContentNode]),
+    ...(media.mediaVisible
+      ? [mediaVisualClipNode(payload, media, visualBox, [mediaContent(payload, media, visualBox)])]
+      : []),
     mediaSurfaceBorderNode,
     ...(controlNodes.length > 0
       ? [mediaVisualClipNode(payload, media, visualBox, controlNodes, `${media.id}.controlsClip`)]

@@ -1619,6 +1619,25 @@
             "allowEmpty": true
           },
           {
+            "id": "mediaVisible",
+            "label": "Show media",
+            "jsonKey": "mediaVisible",
+            "kind": "boolean",
+            "valueKind": "Boolean",
+            "defaultValue": "true",
+            "minimum": 0,
+            "maximum": 1,
+            "increment": 1,
+            "animatable": true,
+            "animationInterpolations": [
+              "hold"
+            ],
+            "options": [],
+            "transition": null,
+            "unit": "",
+            "uiOrder": 7
+          },
+          {
             "id": "videoPresent",
             "label": "Video available",
             "jsonKey": "videoPresent",
@@ -1675,7 +1694,7 @@
             "options": [],
             "transition": null,
             "unit": "",
-            "uiOrder": 11
+            "uiOrder": 12
           },
           {
             "id": "mediaOffset",
@@ -1708,7 +1727,8 @@
         "mediaScale": 1,
         "mediaOffset": "0|0",
         "role": "main",
-        "mediaCutout": false
+        "mediaCutout": false,
+        "mediaVisible": true
       },
       {
         "id": "item_aab184dea3b5442195575fcfcf3e93eb",
@@ -1722,7 +1742,8 @@
         "mediaScale": 1,
         "mediaOffset": "0|0",
         "role": "grid",
-        "mediaCutout": false
+        "mediaCutout": false,
+        "mediaVisible": true
       },
       {
         "id": "item_fc87ff9895fb4f42bf4ee130e64b6096",
@@ -1736,7 +1757,8 @@
         "mediaScale": 1,
         "mediaOffset": "0|0",
         "role": "grid",
-        "mediaCutout": false
+        "mediaCutout": false,
+        "mediaVisible": true
       },
       {
         "id": "item_3aec7f59229746848c48eeda95957af0",
@@ -1750,7 +1772,8 @@
         "mediaScale": 1,
         "mediaOffset": "0|0",
         "role": "pip",
-        "mediaCutout": false
+        "mediaCutout": false,
+        "mediaVisible": true
       }
     ],
     "animationTimeline": {

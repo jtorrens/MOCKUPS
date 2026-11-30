@@ -415,6 +415,37 @@
         "unit": ""
       },
       {
+        "id": "mediaVisible",
+        "label": "Show media",
+        "jsonKey": "mediaVisible",
+        "kind": "boolean",
+        "valueKind": "Boolean",
+        "defaultValue": "true",
+        "minimum": 0,
+        "maximum": 1,
+        "increment": 1,
+        "tableId": "",
+        "resolvedJsonKey": "",
+        "componentType": "",
+        "options": [],
+        "pairFirstLabel": "W",
+        "pairSecondLabel": "H",
+        "source": "runtime",
+        "uiOrigin": "self",
+        "uiGroupId": "video",
+        "uiGroupLabel": "Video",
+        "uiParentGroupId": "",
+        "uiOrder": 41,
+        "visibleWhenPath": "",
+        "visibleWhenValue": "",
+        "transition": null,
+        "unit": "",
+        "animatable": true,
+        "animationInterpolations": [
+          "hold"
+        ]
+      },
+      {
         "id": "videoPresent",
         "label": "Video available",
         "jsonKey": "videoPresent",
@@ -616,7 +647,7 @@
         "uiGroupId": "video",
         "uiGroupLabel": "Video",
         "uiParentGroupId": "",
-        "uiOrder": 100,
+        "uiOrder": 101,
         "visibleWhenPath": "",
         "visibleWhenValue": "",
         "transition": null,
@@ -643,7 +674,7 @@
         "uiGroupId": "video",
         "uiGroupLabel": "Video",
         "uiParentGroupId": "",
-        "uiOrder": 101,
+        "uiOrder": 102,
         "visibleWhenPath": "",
         "visibleWhenValue": "",
         "transition": null,
@@ -674,7 +705,7 @@
         "uiGroupId": "video",
         "uiGroupLabel": "Video",
         "uiParentGroupId": "",
-        "uiOrder": 110,
+        "uiOrder": 111,
         "visibleWhenPath": "",
         "visibleWhenValue": "",
         "transition": null,
@@ -694,7 +725,8 @@
     "speaking": false,
     "mediaScale": 1,
     "mediaOffset": "0|0",
-    "mediaCutout": false
+    "mediaCutout": false,
+    "mediaVisible": true
   },
   "metadata": {
     "note": "Participant tile with owner-relative connection and video state."

@@ -932,6 +932,37 @@
         "uiOrder": 61
       },
       {
+        "id": "mediaVisible",
+        "label": "Show media",
+        "jsonKey": "mediaVisible",
+        "kind": "boolean",
+        "valueKind": "Boolean",
+        "defaultValue": "true",
+        "minimum": 0,
+        "maximum": 1,
+        "increment": 1,
+        "tableId": "",
+        "resolvedJsonKey": "",
+        "componentType": "",
+        "options": [],
+        "pairFirstLabel": "W",
+        "pairSecondLabel": "H",
+        "visibleWhenPath": "",
+        "visibleWhenValue": "",
+        "source": "runtime",
+        "uiOrigin": "embedded",
+        "uiGroupId": "media",
+        "uiGroupLabel": "Media",
+        "uiParentGroupId": "",
+        "transition": null,
+        "unit": "",
+        "uiOrder": 62,
+        "animatable": true,
+        "animationInterpolations": [
+          "hold"
+        ]
+      },
+      {
         "id": "viewportSize",
         "label": "Media viewport",
         "jsonKey": "viewportSize",
@@ -956,7 +987,7 @@
         "uiParentGroupId": "",
         "transition": null,
         "unit": "",
-        "uiOrder": 62
+        "uiOrder": 63
       },
       {
         "id": "mediaScale",
@@ -983,7 +1014,7 @@
         "uiParentGroupId": "",
         "transition": null,
         "unit": "",
-        "uiOrder": 63
+        "uiOrder": 64
       },
       {
         "id": "mediaCutout",
@@ -1010,7 +1041,7 @@
         "uiParentGroupId": "",
         "transition": null,
         "unit": "",
-        "uiOrder": 64,
+        "uiOrder": 65,
         "animatable": true,
         "animationInterpolations": [
           "hold"
@@ -1041,7 +1072,7 @@
         "uiParentGroupId": "",
         "transition": null,
         "unit": "",
-        "uiOrder": 64
+        "uiOrder": 65
       },
       {
         "id": "isPlaying",
@@ -1068,7 +1099,7 @@
         "uiParentGroupId": "",
         "transition": null,
         "unit": "",
-        "uiOrder": 65
+        "uiOrder": 66
       },
       {
         "id": "currentTimeSeconds",
@@ -1095,7 +1126,7 @@
         "uiParentGroupId": "",
         "transition": null,
         "unit": "s",
-        "uiOrder": 66
+        "uiOrder": 67
       },
       {
         "id": "durationSeconds",
@@ -1122,7 +1153,7 @@
         "uiParentGroupId": "",
         "transition": null,
         "unit": "s",
-        "uiOrder": 67
+        "uiOrder": 68
       },
       {
         "id": "isFullScreen",
@@ -1149,7 +1180,7 @@
         "uiParentGroupId": "",
         "transition": null,
         "unit": "",
-        "uiOrder": 68
+        "uiOrder": 69
       },
       {
         "id": "fullScreenTransition",
@@ -1176,7 +1207,7 @@
         "uiParentGroupId": "",
         "transition": null,
         "unit": "",
-        "uiOrder": 69
+        "uiOrder": 70
       },
       {
         "id": "fullframeOrientation",
@@ -1212,7 +1243,7 @@
         "uiParentGroupId": "",
         "transition": null,
         "unit": "",
-        "uiOrder": 70
+        "uiOrder": 71
       },
       {
         "id": "controlsElapsedMs",
@@ -1239,7 +1270,7 @@
         "uiParentGroupId": "",
         "transition": null,
         "unit": "ms",
-        "uiOrder": 71
+        "uiOrder": 72
       },
       {
         "id": "motionElapsedMs",
@@ -1266,7 +1297,7 @@
         "uiParentGroupId": "",
         "transition": null,
         "unit": "ms",
-        "uiOrder": 72
+        "uiOrder": 73
       },
       {
         "id": "showIconRow",
@@ -2231,7 +2262,8 @@
       }
     ],
     "showIconRow": false,
-    "mediaCutout": false
+    "mediaCutout": false,
+    "mediaVisible": true
   },
   "metadata": {
     "note": "Seeded reusable component class."

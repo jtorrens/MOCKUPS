@@ -35,6 +35,32 @@ test("Media cutout skips missing source extraction and retains final viewport un
   }
 });
 
+test("Media visibility holds until its keyframe and preserves the playing video viewport", () => {
+  const fixture = committedComponentFixture("media");
+  const values = { ...JSON.parse(fixture.designPreviewJson), mediaVisible: true,
+    mediaSource: "missing-video.mp4", mediaType: "video", mediaCutout: true,
+    isPlaying: true, controlsElapsedMs: 0, motionElapsedMs: 0 };
+  const source = { ...fixture, designPreviewJson: JSON.stringify(values), runtimeContractJson: JSON.stringify(values),
+    instanceJson: JSON.stringify({ animation: { schemaVersion: 2, tracks: [{ fieldId: "mediaVisible", targetId: "",
+      keyframes: [{ frame: 0, value: true, interpolation: "hold" }, { frame: 10, value: false, interpolation: "hold" }] }] } }) };
+  let visibleBox: RenderableNode["box"];
+  for (const frame of [9, 10]) {
+    const payload = prepareRuntimePreviewPayload({ ...source, localFrame: frame });
+    const media = resolveMediaComponent(payload);
+    const tree = mediaComponentToRenderable(payload, media);
+    assert.equal(media.playbackState, "playing");
+    assert.equal(media.sourceUri, values.mediaSource);
+    assert.ok(nodes(tree).some(node => node.id === media.id + ".controls"));
+    assert.equal(nodes(tree).some(node => node.type === "cutout"), frame === 9);
+    if (frame === 9) visibleBox = tree.box;
+    else {
+      assert.deepEqual(tree.box, visibleBox);
+      const hidden = mediaComponentToRenderable(payload, { ...media, mediaCutout: false });
+      assert.ok(nodes(hidden).every(node => node.id !== media.id + ".visualClip"));
+    }
+  }
+});
+
 test("Gallery forwards its single cutout to every image and hold changes at the owner frame", () => {
   const fixture = committedComponentFixture("gallery");
   const values = { ...JSON.parse(fixture.designPreviewJson), mediaCutout: false, mediaDirectory: "media" };
@@ -48,7 +74,14 @@ test("Gallery forwards its single cutout to every image and hold changes at the 
     const resolved = resolveGalleryComponent(payload);
     assert.equal(resolved.items.length, 2);
     assert.ok(resolved.items.every(item => item.media.mediaCutout === (frame === 10)));
-    if (frame === 10) assert.equal(nodes(galleryComponentToRenderable(payload, resolved)).filter(n => n.type === "cutout").length, 2);
+    if (frame === 10) {
+      assert.equal(nodes(galleryComponentToRenderable(payload, resolved)).filter(n => n.type === "cutout").length, 2);
+      const hiddenPayload = { ...payload, designPreviewJson: JSON.stringify({ ...JSON.parse(payload.designPreviewJson), mediaVisible: false }) };
+      const hidden = resolveGalleryComponent(hiddenPayload);
+      assert.equal(hidden.items.length, resolved.items.length);
+      assert.ok(hidden.items.every(item => !item.media.mediaVisible));
+      assert.ok(nodes(galleryComponentToRenderable(hiddenPayload, hidden)).every(node => node.type !== "cutout"));
+    }
   }
 });
 

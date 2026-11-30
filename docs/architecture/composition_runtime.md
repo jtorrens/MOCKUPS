@@ -632,7 +632,9 @@ publication. Collection deletion and duplication therefore see the complete
 nested animation target graph, including items supplied by the exact selected
 Variant. Readers remain read-only; concrete resolvers perform no reconciliation.
 
-## Media cutout
+## Media visibility and cutout
+
+Every visual Media payload declares the Boolean Runtime Input `mediaVisible` (Show media), initially true, with hold interpolation. Gallery forwards it to each item. Social Post independently forwards `mediaVisible` and `galleryMediaVisible`. Messages and call participants own per-item visibility. When hidden, Media omits image, cutout and resource-notice paint before frame extraction. Geometry, controls, source and playback timing remain owned by their existing contracts.
 
 Visual Media declares the required Boolean Runtime Input `mediaCutout`, default
 `false`, with `hold` interpolation. Its final visible viewport becomes an alpha

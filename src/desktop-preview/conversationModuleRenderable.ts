@@ -286,6 +286,7 @@ function messageNodes(
         actorIdentityVisible: message.actorIdentityVisible,
         mediaType: message.mediaType,
         mediaSource: message.mediaSource,
+        mediaVisible: message.mediaVisible,
         mediaCutout: message.mediaCutout,
         viewportSize: message.viewportSize,
         mediaScale: message.mediaScale,

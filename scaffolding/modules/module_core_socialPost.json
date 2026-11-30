@@ -300,7 +300,8 @@
         "fullframeOrientation": "portrait",
         "controlsElapsedMs": 0,
         "motionElapsedMs": 0,
-        "mediaCutout": false
+        "mediaCutout": false,
+        "mediaVisible": true
       },
       "showMediaSeparator": true,
       "gallerySlot": {
@@ -1182,7 +1183,8 @@
           }
         ],
         "showIconRow": false,
-        "mediaCutout": false
+        "mediaCutout": false,
+        "mediaVisible": true
       },
       "showMessageSeparator": true,
       "footerSurfaceSlot": {
@@ -1529,7 +1531,7 @@
         "uiOrigin": "embedded",
         "uiGroupId": "media",
         "uiGroupLabel": "Media",
-        "uiOrder": 30,
+        "uiOrder": 31,
         "animatable": true,
         "animationInterpolations": [
           "linear",
@@ -1550,7 +1552,7 @@
         "uiOrigin": "embedded",
         "uiGroupId": "media",
         "uiGroupLabel": "Media",
-        "uiOrder": 31,
+        "uiOrder": 32,
         "animatable": true,
         "animationInterpolations": [
           "hold"
@@ -1572,7 +1574,7 @@
         "uiOrigin": "embedded",
         "uiGroupId": "media",
         "uiGroupLabel": "Media",
-        "uiOrder": 40,
+        "uiOrder": 41,
         "animatable": true,
         "animationInterpolations": [
           "linear",
@@ -1590,7 +1592,7 @@
         "uiOrigin": "embedded",
         "uiGroupId": "media",
         "uiGroupLabel": "Media",
-        "uiOrder": 50,
+        "uiOrder": 51,
         "animatable": true,
         "animationInterpolations": [
           "hold"
@@ -1611,7 +1613,7 @@
         "uiOrigin": "embedded",
         "uiGroupId": "media",
         "uiGroupLabel": "Media",
-        "uiOrder": 60
+        "uiOrder": 61
       },
       {
         "id": "durationSeconds",
@@ -1628,7 +1630,7 @@
         "uiOrigin": "embedded",
         "uiGroupId": "media",
         "uiGroupLabel": "Media",
-        "uiOrder": 70
+        "uiOrder": 71
       },
       {
         "id": "isFullScreen",
@@ -1641,7 +1643,7 @@
         "uiOrigin": "embedded",
         "uiGroupId": "media",
         "uiGroupLabel": "Media",
-        "uiOrder": 80,
+        "uiOrder": 81,
         "animatable": true,
         "animationInterpolations": [
           "hold"
@@ -1658,7 +1660,7 @@
         "uiOrigin": "embedded",
         "uiGroupId": "media",
         "uiGroupLabel": "Media",
-        "uiOrder": 90,
+        "uiOrder": 91,
         "actionOnly": true
       },
       {
@@ -1708,6 +1710,29 @@
         "uiOrder": 20
       },
       {
+        "id": "galleryMediaVisible",
+        "label": "Show gallery media",
+        "jsonKey": "galleryMediaVisible",
+        "kind": "boolean",
+        "valueKind": "Boolean",
+        "defaultValue": "true",
+        "source": "runtime",
+        "uiOrigin": "embedded",
+        "uiGroupId": "gallery",
+        "uiGroupLabel": "Gallery",
+        "uiOrder": 21,
+        "options": [],
+        "animatable": true,
+        "animationInterpolations": [
+          "hold"
+        ],
+        "transition": null,
+        "minimum": 0,
+        "maximum": 1,
+        "increment": 1,
+        "unit": ""
+      },
+      {
         "id": "galleryMediaCutout",
         "label": "Gallery media cutout",
         "jsonKey": "galleryMediaCutout",
@@ -1718,7 +1743,7 @@
         "uiOrigin": "embedded",
         "uiGroupId": "gallery",
         "uiGroupLabel": "Gallery",
-        "uiOrder": 21,
+        "uiOrder": 22,
         "options": [],
         "animatable": true,
         "animationInterpolations": [
@@ -1744,7 +1769,7 @@
         "uiOrigin": "embedded",
         "uiGroupId": "gallery",
         "uiGroupLabel": "Gallery",
-        "uiOrder": 30,
+        "uiOrder": 31,
         "animatable": true,
         "animationInterpolations": [
           "linear",
@@ -1765,7 +1790,7 @@
         "uiOrigin": "embedded",
         "uiGroupId": "gallery",
         "uiGroupLabel": "Gallery",
-        "uiOrder": 40,
+        "uiOrder": 41,
         "animatable": true,
         "animationInterpolations": [
           "linear",
@@ -1917,6 +1942,29 @@
         "animationInterpolations": [
           "hold"
         ]
+      },
+      {
+        "id": "mediaVisible",
+        "label": "Show media",
+        "jsonKey": "mediaVisible",
+        "kind": "boolean",
+        "valueKind": "Boolean",
+        "defaultValue": "true",
+        "minimum": 0,
+        "maximum": 1,
+        "increment": 1,
+        "source": "runtime",
+        "uiOrigin": "embedded",
+        "uiGroupId": "media",
+        "uiGroupLabel": "Media",
+        "uiOrder": 1,
+        "animatable": true,
+        "animationInterpolations": [
+          "hold"
+        ],
+        "options": [],
+        "transition": null,
+        "unit": ""
       },
       {
         "id": "showEmoticons",
@@ -3319,7 +3367,9 @@
         "schemaVersion": 2,
         "tracks": []
       }
-    }
+    },
+    "mediaVisible": true,
+    "galleryMediaVisible": true
   },
   "metadata": {
     "note": "Social Post defines its two-row header and one padded Media section."
@@ -3578,7 +3628,8 @@
           "fullframeOrientation": "portrait",
           "controlsElapsedMs": 0,
           "motionElapsedMs": 0,
-          "mediaCutout": false
+          "mediaCutout": false,
+          "mediaVisible": true
         },
         "showMediaSeparator": true,
         "gallerySlot": {
@@ -4460,7 +4511,8 @@
             }
           ],
           "showIconRow": false,
-          "mediaCutout": false
+          "mediaCutout": false,
+          "mediaVisible": true
         },
         "showMessageSeparator": true,
         "footerSurfaceSlot": {
@@ -5111,7 +5163,8 @@
             "fullframeOrientation": "portrait",
             "controlsElapsedMs": 0,
             "motionElapsedMs": 0,
-            "mediaCutout": false
+            "mediaCutout": false,
+            "mediaVisible": true
           },
           "showMediaSeparator": false,
           "gallerySlot": {
@@ -5993,7 +6046,8 @@
               }
             ],
             "showIconRow": false,
-            "mediaCutout": false
+            "mediaCutout": false,
+            "mediaVisible": true
           },
           "showMessageSeparator": true,
           "footerSurfaceSlot": {

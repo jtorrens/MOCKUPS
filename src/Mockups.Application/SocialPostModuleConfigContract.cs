@@ -136,6 +136,7 @@ internal static class SocialPostModuleConfigContract
             inputs,
             [
                 "mediaType",
+                "mediaVisible",
                 "mediaCutout",
                 "mediaScale",
                 "mediaOffset",
@@ -153,6 +154,7 @@ internal static class SocialPostModuleConfigContract
             JsonPath.RequiredString(inputs, "mediaType", owner),
             ["image", "video"],
             $"{owner}.mediaType");
+        JsonPath.RequiredBoolean(inputs, "mediaVisible", owner);
         JsonPath.RequiredBoolean(inputs, "mediaCutout", owner);
         JsonPath.RequiredNumber(inputs, "mediaScale", owner);
         JsonPath.RequiredString(inputs, "mediaOffset", owner);
@@ -182,6 +184,7 @@ internal static class SocialPostModuleConfigContract
                 "mediaType",
                 "mediaSource",
                 "viewportSize",
+                "mediaVisible",
                 "mediaCutout",
                 "mediaScale",
                 "mediaOffset",
@@ -211,6 +214,7 @@ internal static class SocialPostModuleConfigContract
             ["none", "image", "video", "audio"], $"{owner}.mediaType");
         JsonPath.RequiredString(inputs, "mediaSource", owner, allowEmpty: true);
         JsonPath.RequiredString(inputs, "viewportSize", owner);
+        JsonPath.RequiredBoolean(inputs, "mediaVisible", owner);
         JsonPath.RequiredBoolean(inputs, "mediaCutout", owner);
         JsonPath.RequiredNumber(inputs, "mediaScale", owner);
         JsonPath.RequiredString(inputs, "mediaOffset", owner);

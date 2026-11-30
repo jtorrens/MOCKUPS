@@ -61,7 +61,9 @@ export interface SocialPostModuleContract {
   mediaSource: string;
   mediaHeightMode: "fixed" | "fill" | "screen";
   mediaHeight: number;
+  mediaVisible: boolean;
   mediaCutout: boolean;
+  galleryMediaVisible: boolean;
   galleryMediaCutout: boolean;
   mediaScale: number;
   mediaOffset: string;

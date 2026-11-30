@@ -1308,6 +1308,37 @@
         "uiOrder": 10
       },
       {
+        "id": "mediaVisible",
+        "label": "Show media",
+        "jsonKey": "mediaVisible",
+        "kind": "boolean",
+        "valueKind": "Boolean",
+        "defaultValue": "true",
+        "minimum": 0,
+        "maximum": 1,
+        "increment": 1,
+        "tableId": "",
+        "resolvedJsonKey": "",
+        "componentType": "",
+        "options": [],
+        "pairFirstLabel": "W",
+        "pairSecondLabel": "H",
+        "visibleWhenPath": "",
+        "visibleWhenValue": "",
+        "source": "runtime",
+        "uiOrigin": "embedded",
+        "uiGroupId": "source",
+        "uiGroupLabel": "Source",
+        "uiParentGroupId": "",
+        "transition": null,
+        "unit": "",
+        "uiOrder": 11,
+        "animatable": true,
+        "animationInterpolations": [
+          "hold"
+        ]
+      },
+      {
         "id": "mediaType",
         "label": "Type",
         "jsonKey": "mediaType",
@@ -1341,7 +1372,7 @@
         "uiParentGroupId": "",
         "transition": null,
         "unit": "",
-        "uiOrder": 11
+        "uiOrder": 12
       },
       {
         "id": "viewportSize",
@@ -1712,7 +1743,8 @@
       }
     ],
     "collections": [],
-    "mediaCutout": false
+    "mediaCutout": false,
+    "mediaVisible": true
   },
   "metadata": {
     "note": "Seeded reusable component class."

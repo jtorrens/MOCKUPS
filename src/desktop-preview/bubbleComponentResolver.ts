@@ -576,6 +576,7 @@ function bubbleMediaInputs(
     ),
     viewportSize: requiredString(preview, "viewportSize", "component.bubble.input.viewportSize"),
     mediaOffset: requiredString(preview, "mediaOffset", "component.bubble.input.mediaOffset"),
+    mediaVisible: requiredBoolean(preview, "mediaVisible", "component.bubble.input.mediaVisible"),
     mediaCutout: requiredBoolean(preview, "mediaCutout", "component.bubble.input.mediaCutout"),
     mediaScale: requiredNumber(preview, "mediaScale", "component.bubble.input.mediaScale"),
     isPlaying: requiredBoolean(preview, "isPlaying", "component.bubble.input.isPlaying"),
