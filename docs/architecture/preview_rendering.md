@@ -785,7 +785,10 @@ Production payloads are loaded and runtime-resolved once per participating
 Screen on the session operation worker into `PreparedProductionPreview`. This
 request-scoped value document has no persistence capability. Static Preview,
 Screen Play, multi-Screen Shot Play and job-start Render use its same frame
-evaluation path. `ScreenTimelineTiming` owns action frames, delays and Motion
+evaluation path. While editing a Production Screen, the transport uses its local range and
+the Preview displays its owning Shot at the corresponding absolute frame. Scrubbing
+and Play composite every active Screen in authored layer order. The selected Screen
+continues to own editing, navigation and history. `ScreenTimelineTiming` owns action frames, delays and Motion
 phases; the prepared document only projects that state into its Screen layers.
 The playback signature hashes those complete prepared Screen documents, not a
 second set of sampled payload reads. A new Render execution always prepares a

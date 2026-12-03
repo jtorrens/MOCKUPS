@@ -1958,9 +1958,7 @@ internal sealed class EditorPreviewController : IDisposable
                     node.Kind, node.Id, range.StartFrame, prepared.Frames, prepared.ContentSignature);
             }
 
-            CommitProductionPreviewContext(
-                node,
-                prepared.Payload);
+            CommitProductionPreviewContext(prepared.Payload);
             RenderStaticPreview(
                 prepared.Payload,
                 prepared.ContextState,
@@ -2004,9 +2002,7 @@ internal sealed class EditorPreviewController : IDisposable
 
         PrepareStaticPreviewRefresh();
         _designInputsPanel.ClearPreparedContext();
-        CommitProductionPreviewContext(
-            node,
-            payload);
+        CommitProductionPreviewContext(payload);
         RenderStaticPreview(
             payload,
             payload is null ? PreviewContextState.Transparent : PreviewContextState.Renderable,
@@ -2023,9 +2019,9 @@ internal sealed class EditorPreviewController : IDisposable
     }
 
     private void CommitProductionPreviewContext(
-        ProjectTreeNode? node,
         DesignPreviewPayload? payload)
     {
+        var node = ProductionContextNode();
         if (payload is not null
             && node is not null)
         {
@@ -2035,7 +2031,7 @@ internal sealed class EditorPreviewController : IDisposable
             _activeProductionHistoryEntry =
                 new DesignPreviewHistoryEntry(
                     _lastProductionPreviewNode,
-                    payload.Name);
+                    node.Kind == ProjectTreeNodeKind.ModuleInstance ? node.Name : payload.Name);
             return;
         }
 
@@ -3193,6 +3189,7 @@ internal sealed class EditorPreviewController : IDisposable
             payload.ComponentType,
             payload.Name,
             payload.InstanceJson.GetHashCode(StringComparison.Ordinal),
+            payload.ScreenTiming is { } timing ? timing.ScreenStartFrame + timing.ScreenFrame : (int?)null,
             PlaybackFrameTime(payload),
             payload.DesignPreviewJson.GetHashCode(StringComparison.Ordinal));
     }
@@ -4082,12 +4079,14 @@ internal sealed class EditorPreviewController : IDisposable
             _activePreviewContextName = payload.Name;
         }
         var lockedContext = _lockedPreviewContext;
-        _activeProductionModuleInstanceId = RuntimeContextValue(payload, "moduleInstanceId");
+        var editingScreen = ProductionContextNode() is { Kind: ProjectTreeNodeKind.ModuleInstance } screen
+            ? screen : null;
+        _activeProductionModuleInstanceId = editingScreen?.Id ?? RuntimeContextValue(payload, "moduleInstanceId");
         var resolvedContextText = PreviewWorkspace() == EditorWorkspace.Production
             && ProductionContextNode()?.Kind == ProjectTreeNodeKind.Shot
             && !string.IsNullOrWhiteSpace(payload?.Name)
                 ? $"Active Screen: {payload.Name}"
-                : payload?.Name ?? "";
+                : editingScreen?.Name ?? payload?.Name ?? "";
         _designContextText.Text = string.IsNullOrWhiteSpace(
                 resolvedContextText)
             ? lockedContext?.ContextText ?? ""
@@ -4221,7 +4220,14 @@ internal sealed class EditorPreviewController : IDisposable
             : null;
     }
 
-    private ProjectTreeNode? ProductionPayloadNode() => ProductionContextNode();
+    private ProjectTreeNode? ProductionPayloadNode()
+    {
+        var context = ProductionContextNode();
+        if (context?.Kind != ProjectTreeNodeKind.ModuleInstance) return context;
+        return context.Parent is { Kind: ProjectTreeNodeKind.Shot } shot
+            ? shot
+            : throw new InvalidOperationException($"Production Screen '{context.Id}' requires its owning Shot.");
+    }
 
     private EditorWorkspace PreviewWorkspace() =>
         _lockedPreviewContext?.Workspace ?? _workspace;

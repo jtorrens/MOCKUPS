@@ -22169,6 +22169,21 @@ static void ShotPlayPreparesTransparentFramesBeforeClock()
                 // straight to the end because a previous cycle elapsed.
                 advance.Invoke(controller, null);
                 True(controller.ProductionShotFrame() < shotState.DurationFrames - 1);
+
+                // Selecting either overlapping Screen keeps its editor and prepares the Shot.
+                foreach (var slot in slots)
+                {
+                    True((bool)Required(select.Invoke(window, [slot.Id])));
+                    Wait(() => WindowSession(window).SelectedNode?.Id == slot.Id
+                        && Field("_preparedShotPlayback").GetValue(controller) is PreparedProductionPlayback playback
+                        && playback.TryGetFrame(shot, 3, out _)
+                        && Equals(Field("_activeProductionModuleInstanceId").GetValue(controller), slot.Id));
+                    var playback = (PreparedProductionPlayback)Field("_preparedShotPlayback").GetValue(controller)!;
+                    True(playback.TryGetFrame(shot, 3, out var composed));
+                    SequenceEqual(slots.Reverse().Select(slot => slot.Id),
+                        Required(Required(composed).ScreenTransition).Layers.Select(layer => layer.Owner.OwnerId));
+                    Equal(slot.Id, WindowSession(window).SelectedNode?.Id);
+                }
             }
             finally { CloseTestWindow(window); Dispatcher.UIThread.RunJobs(); }
         }, CancellationToken.None).GetAwaiter().GetResult();

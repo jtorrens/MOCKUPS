@@ -410,6 +410,9 @@ export function planScopedValidation(
     }
     if (file === "src/Mockups.Desktop/EditorShell/EditorPreviewController.cs") {
       desktopUi = true;
+      add(npmStep("desktop:screen-editor-composition", "test:focus:desktop",
+        "selecting either overlapping Screen keeps its editor and presents the Shot layers",
+        ["--", "--exact", "Shot Play prepares transparent frames before starting its clock"]));
       add(npmStep("desktop:preview-lock-workspace", "test:focus:desktop",
         "Production pinning and immediate release/repin preserve exact workspace ownership",
         ["--", "--exact", "pinned Production Preview keeps its active Screen while editing Design"]));
